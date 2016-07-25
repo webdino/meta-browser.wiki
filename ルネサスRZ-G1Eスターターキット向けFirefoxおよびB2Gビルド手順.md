@@ -190,6 +190,7 @@ EXTRA_IMAGE_FEATURES_append = " tools-debug "
 
 以上の設定でrootfsイメージを再ビルドする。
 ```
+$ ${WORK}/build-x11
 $ bitbake core-image-x11
 ```
 
@@ -226,6 +227,7 @@ EXTRA_IMAGE_FEATURES_append = " tools-debug "
 
 以上の設定でrootfsイメージを再ビルドする。
 ```
+$ ${WORK}/build-wayland
 $ bitbake core-image-weston
 ```
 

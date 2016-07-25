@@ -128,8 +128,8 @@ sudo umount /mnt/sd
 
 ### シリアルコンソールのセットアップ
 
-ブート設定を変更するため、シリアルコンソールをセットアップする。
-GNU/Linuxでscreenを使用して接続する場合の例。
+ブート設定を確認・変更するため、シリアルコンソールでアクセスできるようにする。
+以下、GNU/Linuxでscreenを使用して接続する場合の例:
 
 screenをインストール
 ```
@@ -155,9 +155,9 @@ ubootのコンソールに入るので、以下を実行:
 リセットボタンで再起動。問題が無ければOSが起動する。
 
 
-## Firefox/B2Gのビルド
+## Firefox/B2Gのビルド方法
 
-### Firefox/B2Gを含めたX11版rootfsイメージの作成方法
+### X11版rootfsイメージの作成方法
 
 ICUのレシピを53.1に上げる
 
@@ -187,12 +187,48 @@ IMAGE_INSTALL_append = " firefox gaia gaia-tv "
 IMAGE_INSTALL_append = " ttf-sazanami-gothic ttf-sazanami-mincho "
 EXTRA_IMAGE_FEATURES_append = " tools-debug "
 ```
-上記例ではデバッグツールやデバッグシンボルも一緒に追加している。
 
 以上の設定でrootfsイメージを再ビルドする。
 ```
 $ bitbake core-image-x11
 ```
+
+### Wayland版rootfsイメージの作成方法
+
+X11版と同様だが、2016-07-25時点ではB2Gは動作していない。まだ、Wayland版Firefoxは別ブランチで管理している。
+
+ICUのレシピを53.1に上げる
+
+```
+$ cd ${WORK}/poky
+$ git cherry-pick f9421caf32504d6716a8caa0c4de8c64e8b4f570
+```
+
+Wayland版Firefoxのレシピをclone。
+```
+$ cd ${WORK}
+$ git clone git@github.com:mozilla-japan/meta-browser.git
+$ git checkout firefox-45.0esr-add-wayland-patches
+```
+
+ビルドディレクトリ${WORK}/build-x11のconf/bblayner.confに以下を追加:
+```
+BBLAYERS += "${TOPDIR}/../meta-browser"
+BBLAYERS += "${TOPDIR}/../meta-openembedded/meta-gnome"
+```
+
+ビルドディレクトリのconf/local.confに以下を追加:
+```
+IMAGE_INSTALL_append = " firefox gaia gaia-tv "
+IMAGE_INSTALL_append = " ttf-sazanami-gothic ttf-sazanami-mincho "
+EXTRA_IMAGE_FEATURES_append = " tools-debug "
+```
+
+以上の設定でrootfsイメージを再ビルドする。
+```
+$ bitbake core-image-weston
+```
+
 
 ### Firefox/B2Gのみの更新
 

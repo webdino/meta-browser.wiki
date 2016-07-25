@@ -1,4 +1,4 @@
-# FirefoxおよびB2Gビルド手順（ルネサスRZ/G1Eスターターキット向け）
+# FirefoxおよびB2Gビルド手順（ルネサスRZ/G1E）
 
 ## BSPのビルド
 

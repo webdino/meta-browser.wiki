@@ -7,7 +7,7 @@
 * https://community.nxp.com/docs/DOC-329601
     * fsl-yocto-L3.14.52_1.1.0-ga.tar.gz内のFreescale_Yocto_Project_User's_Guide.pdfを参照
 
-TODO: 最新版はこれで良いか確認
+TODO: 最新版はこれで良いか確認（実際の検証は主に上記バージョンで行っている）
 
 ### ビルド例
 

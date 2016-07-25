@@ -175,7 +175,7 @@ $ git checkout -b firefox-and-b2g origin/firefox-45.0esr
 $ git merge origin/b2g
 ```
 
-ビルドディレクトリ${WORK}/build-x11のconf/bblayner.confに以下を追加:
+ビルドディレクトリ（${WORK}/build-x11）のconf/bblayers.confに以下を追加:
 ```
 BBLAYERS += "${TOPDIR}/../meta-browser"
 BBLAYERS += "${TOPDIR}/../meta-openembedded/meta-gnome"
@@ -195,7 +195,7 @@ $ bitbake core-image-x11
 
 ### Wayland版rootfsイメージの作成方法
 
-X11版と同様だが、2016-07-25時点ではB2Gは動作していない。まだ、Wayland版Firefoxは別ブランチで管理している。
+X11版と同様だが、2016-07-25時点ではB2Gは動作していない。また、Wayland版Firefoxは別ブランチで管理している。
 
 ICUのレシピを53.1に上げる
 
@@ -211,7 +211,7 @@ $ git clone git@github.com:mozilla-japan/meta-browser.git
 $ git checkout firefox-45.0esr-add-wayland-patches
 ```
 
-ビルドディレクトリ${WORK}/build-x11のconf/bblayner.confに以下を追加:
+ビルドディレクトリ（${WORK}/build-wayland）のconf/bblayers.confに以下を追加:
 ```
 BBLAYERS += "${TOPDIR}/../meta-browser"
 BBLAYERS += "${TOPDIR}/../meta-openembedded/meta-gnome"

@@ -213,8 +213,8 @@ $ git checkout firefox-45.0esr-add-wayland-patches
 
 ビルドディレクトリ（${WORK}/build-wayland）のconf/bblayers.confに以下を追加:
 ```
-BBLAYERS += "${TOPDIR}/../meta-browser"
-BBLAYERS += "${TOPDIR}/../meta-openembedded/meta-gnome"
+BBLAYERS += " ${TOPDIR}/../meta-browser "
+BBLAYERS += " ${TOPDIR}/../meta-openembedded/meta-gnome "
 ```
 
 ビルドディレクトリのconf/local.confに以下を追加:

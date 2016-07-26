@@ -2,7 +2,7 @@
 
 このリポジトリではFirefox 45ESRとB2GのYoctoレシピを提供しています。
 
-WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://github.com/OSSystems/meta-browser)がメジャーですので、将来的にそこに取り込んでもらうことを目論んでいます。このため、Firefox 45ESRとB2Gはそれぞれ別ブランチで管理しています。
+WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://github.com/OSSystems/meta-browser)がメジャーですので、将来的にそこに取り込んでもらうことを目論んでいます。このため、Firefox 45ESRとB2Gはそれぞれ別ブランチで管理しています。現在は以下のブランチが存在しています。
 
 * [firefox-45.0esr](https://github.com/mozilla-japan/meta-browser/tree/firefox-45.0esr)
 * [b2g](https://github.com/mozilla-japan/meta-browser/tree/b2g)

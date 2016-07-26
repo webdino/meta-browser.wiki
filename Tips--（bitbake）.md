@@ -14,6 +14,8 @@ $ bitbake -c listtasks package-name
 
 ## ソースコードを直接編集してテスト用のパッケージを作成する
 
+変更点を管理しづらくなるので多用は禁物だが、ちょっとした実験には便利。
+
 ```
 $ bitbake -c devshell package-name
  (自動的にソースディレクトリに入るので編集する)

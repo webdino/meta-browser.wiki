@@ -23,3 +23,5 @@ $ exit
 $ bitbake -f -c compile package-name
 $ bitbake package-name
 ```
+
+tmp/deply/以下にできるパッケージを実機にインストールする。

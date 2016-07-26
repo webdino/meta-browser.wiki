@@ -1,0 +1,76 @@
+# RZ/G1Eの設定小ネタ
+
+## X11の解像度設定
+
+xrandrは効かないようだ。
+
+* xrandrでモードリストを見ても1920x1080一つだけ。
+* 強制的にモードを追加しても変更しても適用されない。
+
+カーネルパラメータで以下のように設定すると反映される。
+
+```
+video=HDMI-A-1:1280x720-32@60
+```
+
+ubootでの設定例
+
+```
+=> setenv 'bootargs=console=ttySC10,38400 ignore_loglevel rw rootfstype=ext3 root=/dev/mmcblk0p1 rootwait vmalloc=384M video=HDMI-A-1:1280x720-32@60'
+=> saveenv
+```
+
+## westonの解像度設定
+
+WestonではX11とは逆にKMSの初期値ではなくEDIDのPreferredModeが使われるようだ。カーネルパラメータを与えても最大解像度で起動する。
+
+`/etc/xdg/weston/weston.ini`で以下のように設定すると指定解像度で起動する。
+
+```
+[output]
+name=HDMI1
+mode=1280x720
+```
+
+### VGA出力
+
+使えないわけではないが、HDMIの方が優先されているようで、期待通りに制御できていない。
+
+* VGAのみで起動すると出力解像度とフレームバッファサイズが一致していない
+* waylandで起動時、デフォルトでVGA出力ができていない
+    * westonを再起動すると出力される
+
+など。カーネルパラメータでHDMIをoff（`video=HDMI-A-1:d`）にしても同様。
+解像度設定もある程度は効くが、条件によって効いたり効かなかったりする。
+
+KMS（カーネルパラメータ）
+```
+video=VGA-1:1280x720-32@60
+```
+
+weston.ini
+```
+[output]
+name=VGA1
+mode=1280x720
+```
+
+### westonの画面スリープ
+
+実機のwestonはデフォルトの画面スリープのタイムアウトが300秒。
+このバージョン(1.5.0)のwestonではweston.iniで設定することができず、
+コマンドラインオプションでしか変更できない。
+
+```
+--- /etc/init.d/weston.bak
++++ /etc/init.d/weston
+@@ -34,7 +34,7 @@
+                 chmod 0700 $XDG_RUNTIME_DIR
+         fi
+ 
+-        openvt -s weston
++        openvt -s -- weston --idle-time=0
+   ;;
+ 
+   stop)
+```

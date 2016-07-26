@@ -235,7 +235,7 @@ $ bitbake core-image-weston
 ### Firefox/B2Gのみの更新
 
 FirefoxあるいはB2Gのみを更新したい場合は、必ずしもrootfsイメージを全て更新する必要は無く、
-ipkパッケージのみを作成して実機nにインストールする方法もある。
+ipkパッケージのみを作成して実機にインストールする方法もある。
 
 ```
 $ cd ${WORK}

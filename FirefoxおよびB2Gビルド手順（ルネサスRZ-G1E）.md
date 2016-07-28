@@ -170,7 +170,7 @@ Firefox/B2Gのレシピをclone。
 以下の例ではFirefoxとB2Gを同一イメージに入れるために、それぞれのブランチをマージして一つにまとめている。
 ```
 $ cd ${WORK}
-$ git clone git@github.com:mozilla-japan/meta-browser.git
+$ git clone https://github.com/mozilla-japan/meta-browser.git
 $ git checkout -b firefox-and-b2g origin/firefox-45.0esr
 $ git merge origin/b2g
 ```
@@ -208,7 +208,7 @@ $ git cherry-pick f9421caf32504d6716a8caa0c4de8c64e8b4f570
 Wayland版Firefoxのレシピをclone。
 ```
 $ cd ${WORK}
-$ git clone git@github.com:mozilla-japan/meta-browser.git
+$ git clone https://github.com/mozilla-japan/meta-browser.git
 $ git checkout firefox-45.0esr-add-wayland-patches
 ```
 

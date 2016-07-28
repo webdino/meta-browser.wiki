@@ -69,7 +69,7 @@ Firefox/B2Gのレシピをcloneして対象ブランチをcheckout。
 以下の例ではFirefoxとB2Gを同一イメージに入れるために、それぞれのブランチをマージして一つにまとめている。
 ```
 $ cd ~/wandboard-bsp/sources/
-$ git clone git@github.com:mozilla-japan/meta-browser.git
+$ git clone https://github.com/mozilla-japan/meta-browser.git
 $ git checkout -b firefox-and-b2g origin/firefox-45.0esr
 $ git merge origin/b2g
 ```

@@ -18,8 +18,19 @@ WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://git
     * Wayland用パッチを加えたブランチ。将来的にはfirefox-45.0esrに統合予定。
     * 現時点ではルネサスRZ/G1Eでのみ動作を確認している。
 
-## ビルド手順
+## ビルド・設定手順
 
-* [i.MX6 SABRE](Build-iMX6-SABRE)
-* [Wandboard](Build-Wandboard)
-* [RZ/G1E StarterKit](Build-RZ-G1E)
+### NXP i.MX6
+
+* [i.MX6 ビルド手順](Build-iMX6-SABRE)
+* [Wandboard ビルド手順](Build-Wandboard)
+
+### Renesas RZ/G1E
+
+* [RZ/G1E StarterKitビルド手順](Build-RZ-G1E)
+* [RZ/G1E StarterKitデバッグ手順](Debug-RZ-G1E)
+* [RZ/G1E StarterKit設定Tips](Build-RZ-G1E)
+
+### Tips
+
+* [Bitbake Tips](Tips-bitbake)

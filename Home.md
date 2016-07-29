@@ -22,4 +22,4 @@ WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://git
 
 * [i.MX6 SABRE](Build-iMX6-SABRE)
 * [Wandboard](Build-Wandboard)
-* [RZ/G1E](Build-RZ-G1E)
+* [RZ/G1E StarterKit](Build-RZ-G1E)

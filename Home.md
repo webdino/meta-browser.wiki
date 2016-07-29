@@ -17,3 +17,9 @@ WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://git
 * [firefox-45.0esr-add-wayland-patches](https://github.com/mozilla-japan/meta-browser/tree/firefox-45.0esr-add-wayland-patches)
     * Wayland用パッチを加えたブランチ。将来的にはfirefox-45.0esrに統合予定。
     * 現時点ではルネサスRZ/G1Eでのみ動作を確認している。
+
+## ビルド手順
+
+* [i.MX6 SABRE](Build-iMX6-SABRE)
+* [Wandboard](Build-Wandboard)
+* [RZ/G1E](Build-RZ-G1E)

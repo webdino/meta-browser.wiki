@@ -34,3 +34,7 @@ WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://git
 ### Tips
 
 * [Bitbake Tips](Tips-bitbake)
+
+### 開発ボード
+
+開発ボードの説明や入手方法などは [gecko-embedded リポジトリの Wiki ページ](https://github.com/mozilla-japan/gecko-embedded/wiki/Developer-Boards)をご覧ください。

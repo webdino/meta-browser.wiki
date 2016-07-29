@@ -22,14 +22,14 @@ WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://git
 
 ### NXP i.MX6
 
-* [i.MX6 ビルド手順](Build-iMX6-SABRE)
+* [i.MX6 SABRE ビルド手順](Build-iMX6-SABRE)
 * [Wandboard ビルド手順](Build-Wandboard)
 
 ### Renesas RZ/G1E
 
-* [RZ/G1E StarterKitビルド手順](Build-RZ-G1E)
-* [RZ/G1E StarterKitデバッグ手順](Debug-RZ-G1E)
-* [RZ/G1E StarterKit設定Tips](Build-RZ-G1E)
+* [RZ/G1E StarterKit ビルド手順](Build-RZ-G1E)
+* [RZ/G1E StarterKit デバッグ手順](Debug-RZ-G1E)
+* [RZ/G1E StarterKit 設定Tips](Build-RZ-G1E)
 
 ### Tips
 

@@ -246,3 +246,56 @@ $ scp firefox-dbg_45.0esr-r0_cortexa7hf-vfp-neon.ipk root@[実機のIPアドレ�
 $ ssh root@[実機のIPアドレス]
 # opkg install firefox*.ipk
 ```
+
+## 参考情報
+
+### git-repo用manifest
+
+BSPのリポジトリのセットアップを手動で行うのは面倒なので、clone〜checkoutについてはrepoコマンド用のmanifestを用意してみた。
+ただしcherry-pickやプロプライエタリドライバのインストールはまだ自動化できていない。
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+
+  <default sync-j="2"/>
+
+  <remote fetch="git://git.yoctoproject.org" name="yocto"/>
+  <remote fetch="git://git.openembedded.org" name="oe"/>
+  <remote fetch="git://git.linaro.org/openembedded" name="linaro"/>
+  <remote fetch="https://github.com/renesas-rz" name="renesas-rz"/>
+
+  <project remote="yocto"
+           revision="c4f1f0f491f988901bfd6965f7d10f60cb94a76f"
+           name="poky"
+           path="poky"/>
+  <project remote="oe"
+           revision="dca466c074c9a35bc0133e7e0d65cca0731e2acf"
+           name="meta-openembedded"
+           path="meta-openembedded"/>
+  <project remote="linaro"
+           revision="8a0601723c06fdb75e62aa0f0cf15fc9d7d90167"
+           name="meta-linaro"
+           path="meta-linaro"/>
+  <project remote="renesas-rz"
+           revision="master"
+           name="meta-renesas"
+           path="meta-renesas"/>
+</manifest>
+```
+
+上記を適当なgitリポジトリに入れて、以下を実行
+
+```
+$ curl http://commondatastorage.googleapis.com/git-repo-downloads/repo -o ~/bin/repo
+$ chmod a+x ~/bin/repo
+
+$ mkdir $WORK/repo-manifest
+$ cd $WORK/repo-manifest
+$ git init
+$ vi default.xml (上記マニフェストファイルを用意)
+$ git commit -a
+
+$ cd $WORK
+$ ~/bin/repo init -u file:///${WORK}/repo-manifest
+```

@@ -205,7 +205,7 @@ $ cd ${WORK}/poky
 $ git cherry-pick f9421caf32504d6716a8caa0c4de8c64e8b4f570
 ```
 
-Wayland版Firefoxのレシピをclone。
+Firefoxのレシピをclone。
 ```
 $ cd ${WORK}
 $ git clone https://github.com/mozilla-japan/meta-browser.git

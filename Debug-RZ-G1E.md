@@ -12,7 +12,7 @@
 ブートイメージを作成する際、conf/local.confを以下のようにしてデバッグツールとデバッグシンボルを入れておくと良い:
 
 ```
-IMAGE_INSTALL_append = " firefox-dbg b2g-dbg gaia gaia-tv "
+IMAGE_INSTALL_append = " firefox firefox-dbg b2g b2g-dbg gaia gaia-tv "
 IMAGE_INSTALL_append = " ttf-sazanami-gothic ttf-sazanami-mincho "
 EXTRA_IMAGE_FEATURES_append = " tools-debug "
 ```

@@ -15,8 +15,8 @@ WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://git
 * [b2g-egl](https://github.com/mozilla-japan/meta-browser/tree/b2g-egl)
     * 主にi.MX6向けにEGLを有効化したブランチ。将来的には設定を別レシピに分離して本ブランチは削除予定。
 * [firefox-45.0esr-add-wayland-patches](https://github.com/mozilla-japan/meta-browser/tree/firefox-45.0esr-add-wayland-patches)
-    * Wayland用パッチを加えたブランチ。将来的にはfirefox-45.0esrに統合予定。
-    * 現時点ではルネサスRZ/G1Eでのみ動作を確認している。
+    * Wayland用パッチを加えたブランチ。firefox-45.0esrブランチに統合したので削除予定です。
+    * 現時点ではルネサスRZ/G1Eでのみ動作を確認しています。
 
 ## ビルド・設定手順
 

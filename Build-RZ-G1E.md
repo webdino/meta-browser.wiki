@@ -196,7 +196,7 @@ $ bitbake core-image-x11
 
 ### Wayland版rootfsイメージの作成方法
 
-X11版と同様だが、2016-07-25時点ではB2Gは動作していない。また、Wayland版Firefoxは別ブランチで管理している。
+X11版と同様だが、2016-08-02時点ではまだB2Gは動作していない。
 
 ICUのレシピを53.1に上げる
 
@@ -209,7 +209,7 @@ Wayland版Firefoxのレシピをclone。
 ```
 $ cd ${WORK}
 $ git clone https://github.com/mozilla-japan/meta-browser.git
-$ git checkout firefox-45.0esr-add-wayland-patches
+$ git checkout firefox-45.0esr
 ```
 
 ビルドディレクトリ（${WORK}/build-wayland）のconf/bblayers.confに以下を追加:

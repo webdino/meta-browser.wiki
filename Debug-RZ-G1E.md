@@ -30,7 +30,7 @@ $ sudo ./poky-eglibc-x86_64-core-image-weston-sdk-cortexa7hf-vfp-neon-toolchain-
 ```
 以降、インストール先はデフォルトの/opt/poky/1.6.1として説明する。
 
-### デバッグ手順
+### リモートデバッグ手順
 
 実機でgdbserverを起動する
 ```

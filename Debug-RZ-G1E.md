@@ -17,18 +17,17 @@ IMAGE_INSTALL_append = " ttf-sazanami-gothic ttf-sazanami-mincho "
 EXTRA_IMAGE_FEATURES_append = " tools-debug "
 ```
 
-次に、ホスト用のGDBをビルドする
+次に、ホスト用のSDKをビルドする
 ```
-$ bitbake gdb-cross
+$ bitbake -c populate_sdk core-image-weston-sdk
 ```
 
-rootfsイメージをPC上の適当なディレクトリに展開する（以下の例はWayland）。
+出来たSDKをインストールする。
 ```
-$ cd ${WORK}/build-wayland/tmp/deploy
-$ mkdir rootfs
-$ cd rootfs
-$ tar xvf ../images/skrzg1e/core-image-weston-skrzg1e.tar.bz2
+$ cd ${WORK}/build-wayland/tmp/deploy/sdk
+$ sudo ./poky-eglibc-x86_64-core-image-weston-sdk-cortexa7hf-vfp-neon-toolchain-1.6.1.sh
 ```
+（以降、インストール先はデフォルトの/opt/poky/1.6.1とする。）
 
 ### デバッグ手順
 
@@ -37,9 +36,15 @@ $ tar xvf ../images/skrzg1e/core-image-weston-skrzg1e.tar.bz2
 $ gdbserver localhost:12345 /usr/bin/firefox
 ```
 
-PC上の上記sysrootディレクトリでgdbを起動
+PC上でツールチェーンの環境変数をセットする
 ```
-$ ../../sysroots/x86_64-linux/usr/bin/cortexa7hf-vfp-neon-poky-linux-gnueabi/arm-poky-linux-gnueabi-gdb usr/lib/firefox-45.0/firefox
+$ source /opt/poky/1.6.1/environment-setup-cortexa7hf-vfp-neon-poky-linux-gnueabi/
+```
+
+sysrootディレクトリに移動し、gdbを起動する
+```
+$ cd /opt/poky/1.6.1/sysroots/cortexa7hf-vfp-neon-poky-linux-gnueabi/
+$ arm-poky-linux-gnueabi-gdb usr/lib/firefox-45.3.0/firefox
 ```
 
 gdbserverに接続し、firefoxの実行を継続

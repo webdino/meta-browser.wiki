@@ -26,8 +26,9 @@ $ bitbake -c populate_sdk core-image-weston-sdk
 ```
 $ cd ${WORK}/build-wayland/tmp/deploy/sdk
 $ sudo ./poky-eglibc-x86_64-core-image-weston-sdk-cortexa7hf-vfp-neon-toolchain-1.6.1.sh
+（インストール先を聞かれるので、適当なパスを指定する。）
 ```
-（以降、インストール先はデフォルトの/opt/poky/1.6.1として説明する。）
+以降、インストール先はデフォルトの/opt/poky/1.6.1として説明する。
 
 ### デバッグ手順
 

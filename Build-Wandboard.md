@@ -74,23 +74,22 @@ $ git checkout -b firefox-and-b2g origin/firefox-45.0esr
 $ git merge origin/b2g
 ```
 
-GPUアクセラレーションを有効化したい場合は、現状では上記ブランチの代わりに以下のブランチを使用するのが手っ取り早い。
-
-* firefox-45.0-egl
-* b2g-egl
-
-ただし、これらのブランチはあくまでも一時的なものなので、将来的には削除する予定。
-
-ビルドディレクトリ(上記例では~/wandboard-bsp/build)のconf/bblayers.confに以下を追加:
+ビルドディレクトリ(上記例では~/wandboard-bsp/build)のconf/bblayers.confに以下を追加する。
 ```
 BBLAYERS += "${BSPDIR}/sources/meta-browser"
 BBLAYERS += "${BSPDIR}/sources/meta-openembedded/meta-gnome"
 ```
 
-ビルドディレクトリのconf/local.confに以下を追加:
+ビルドディレクトリのconf/local.confに以下を追加する。
 ```
 IMAGE_INSTALL_append = "firefox gaia gaia-tv"
 IMAGE_INSTALL_append = "ttf-sazanami-gothic ttf-sazanami-mincho"
+```
+
+FirefoxやB2GでGPUアクセラレーションを有効化したい場合は、local.confに以下を追加する。
+```
+PACKAGECONFIG_append_pn-firefox = " egl "
+PACKAGECONFIG_append_pn-b2g = " egl "
 ```
 
 H.264のソフトウェアデコードを試したい場合は、さらに以下を追加する。

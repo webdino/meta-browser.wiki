@@ -1,6 +1,6 @@
 # このリポジトリについて
 
-このリポジトリではFirefox 45ESRとB2GのYoctoレシピを提供しています。Gecko (Firefox) を組み込み向けに移植するプロジェクト全体については [Gecko Embedded リポジトリ](https://github.com/mozilla-japan/gecko-embedded) を参照してください。
+このリポジトリではFirefox 45ESRと[B2G](https://wiki.mozilla.org/B2G)のYoctoレシピを提供しています。Gecko (Firefox) を組み込み向けに移植するプロジェクト全体については [Gecko Embedded リポジトリ](https://github.com/mozilla-japan/gecko-embedded) を参照してください。
 
 ## ブランチ
 

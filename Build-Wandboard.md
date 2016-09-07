@@ -82,8 +82,8 @@ BBLAYERS += "${BSPDIR}/sources/meta-openembedded/meta-gnome"
 
 ビルドディレクトリのconf/local.confに以下を追加する。
 ```
-IMAGE_INSTALL_append = "firefox gaia gaia-tv"
-IMAGE_INSTALL_append = "ttf-sazanami-gothic ttf-sazanami-mincho"
+IMAGE_INSTALL_append = " firefox gaia gaia-tv "
+IMAGE_INSTALL_append = " ttf-sazanami-gothic ttf-sazanami-mincho "
 ```
 
 FirefoxやB2GでGPUアクセラレーションを有効化したい場合は、local.confに以下を追加する。
@@ -96,7 +96,7 @@ H.264のソフトウェアデコードを試したい場合は、さらに以下
 
 ```
 LICENSE_FLAGS_WHITELIST = "commercial_libav commercial_x264"
-IMAGE_INSTALL_append = "libav x264" 
+IMAGE_INSTALL_append = " libav x264 "
 ```
 
 以上の設定でrootfsイメージを再ビルドする。

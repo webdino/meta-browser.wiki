@@ -10,10 +10,6 @@ WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://git
 
 * [firefox-45.0esr](https://github.com/mozilla-japan/meta-browser/tree/firefox-45.0esr)
 * [b2g](https://github.com/mozilla-japan/meta-browser/tree/b2g)
-* [firefox-45.0esr-egl](https://github.com/mozilla-japan/meta-browser/tree/firefox-45.0esr-egl)
-    * 主にi.MX6向けにEGLを有効化したブランチ。将来的には設定を別レシピに分離して本ブランチは削除予定。
-* [b2g-egl](https://github.com/mozilla-japan/meta-browser/tree/b2g-egl)
-    * 主にi.MX6向けにEGLを有効化したブランチ。将来的には設定を別レシピに分離して本ブランチは削除予定。
 
 ## ビルド・設定手順
 

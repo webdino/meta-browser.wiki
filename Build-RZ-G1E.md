@@ -185,7 +185,6 @@ BBLAYERS += "${TOPDIR}/../meta-openembedded/meta-gnome"
 ```
 IMAGE_INSTALL_append = " firefox gaia gaia-tv "
 IMAGE_INSTALL_append = " ttf-sazanami-gothic ttf-sazanami-mincho "
-EXTRA_IMAGE_FEATURES_append = " tools-debug "
 ```
 
 以上の設定でrootfsイメージを再ビルドする。
@@ -220,9 +219,8 @@ BBLAYERS += " ${TOPDIR}/../meta-openembedded/meta-gnome "
 
 ビルドディレクトリのconf/local.confに以下を追加:
 ```
-IMAGE_INSTALL_append = " firefox gaia gaia-tv "
+IMAGE_INSTALL_append = " firefox "
 IMAGE_INSTALL_append = " ttf-sazanami-gothic ttf-sazanami-mincho "
-EXTRA_IMAGE_FEATURES_append = " tools-debug "
 ```
 
 以上の設定でrootfsイメージを再ビルドする。

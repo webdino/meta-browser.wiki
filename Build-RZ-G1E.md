@@ -240,7 +240,7 @@ PACKAGECONFIG_append_pn-firefox = " egl "
 
 以上の設定でrootfsイメージを再ビルドする。
 ```
-$ ${WORK}/build-wayland
+$ cd ${WORK}/build-wayland
 $ bitbake core-image-weston
 ```
 

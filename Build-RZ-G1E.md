@@ -166,7 +166,7 @@ $ cd ${WORK}/poky
 $ git cherry-pick f9421caf32504d6716a8caa0c4de8c64e8b4f570
 ```
 
-Firefox/B2Gのレシピをclone。
+Firefox/B2Gのレシピをcloneする。
 以下の例ではFirefoxとB2Gを同一イメージに入れるために、それぞれのブランチをマージして一つにまとめている。
 ```
 $ cd ${WORK}
@@ -175,13 +175,13 @@ $ git checkout -b firefox-and-b2g origin/firefox-45.0esr
 $ git merge origin/b2g
 ```
 
-ビルドディレクトリ（${WORK}/build-x11）のconf/bblayers.confに以下を追加:
+ビルドディレクトリ（${WORK}/build-x11）のconf/bblayers.confに以下を追加する。
 ```
 BBLAYERS += "${TOPDIR}/../meta-browser"
 BBLAYERS += "${TOPDIR}/../meta-openembedded/meta-gnome"
 ```
 
-ビルドディレクトリのconf/local.confに以下を追加:
+ビルドディレクトリのconf/local.confに以下を追加する。
 ```
 IMAGE_INSTALL_append = " firefox gaia gaia-tv "
 IMAGE_INSTALL_append = " ttf-sazanami-gothic ttf-sazanami-mincho "
@@ -195,7 +195,7 @@ $ bitbake core-image-x11
 
 ### Wayland版rootfsイメージの作成方法
 
-X11版と同様だが、2016-08-02時点ではまだB2Gは動作していない。
+X11版とほぼ同様だが、2016-08-02時点ではまだB2Gは動作していない。
 
 ICUのレシピを53.1に上げる。
 
@@ -232,7 +232,7 @@ IMAGE_INSTALL_append = " firefox "
 IMAGE_INSTALL_append = " ttf-sazanami-gothic ttf-sazanami-mincho "
 ```
 
-また、GPUアクセラレーションを有効化したい場合は、local.confに以下を追加する
+GPUアクセラレーションを有効化したい場合は、local.confに以下も追加する
 （現時点では強制的にフルスクリーンになる）。
 ```
 PACKAGECONFIG_append_pn-firefox = " egl "

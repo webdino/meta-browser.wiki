@@ -189,7 +189,7 @@ IMAGE_INSTALL_append = " ttf-sazanami-gothic ttf-sazanami-mincho "
 
 以上の設定でrootfsイメージを再ビルドする。
 ```
-$ ${WORK}/build-x11
+$ cd ${WORK}/build-x11
 $ bitbake core-image-x11
 ```
 

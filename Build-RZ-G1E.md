@@ -208,6 +208,7 @@ Firefoxのレシピをclone。
 ```
 $ cd ${WORK}
 $ git clone https://github.com/mozilla-japan/meta-browser.git
+$ cd meta-browser
 $ git checkout firefox-45.0esr
 ```
 

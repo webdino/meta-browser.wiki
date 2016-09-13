@@ -197,14 +197,14 @@ $ bitbake core-image-x11
 
 X11版と同様だが、2016-08-02時点ではまだB2Gは動作していない。
 
-ICUのレシピを53.1に上げる
+ICUのレシピを53.1に上げる。
 
 ```
 $ cd ${WORK}/poky
 $ git cherry-pick f9421caf32504d6716a8caa0c4de8c64e8b4f570
 ```
 
-Firefoxのレシピをclone。
+Firefoxのレシピをcloneする。
 ```
 $ cd ${WORK}
 $ git clone https://github.com/mozilla-japan/meta-browser.git
@@ -212,13 +212,13 @@ $ cd meta-browser
 $ git checkout firefox-45.0esr
 ```
 
-ビルドディレクトリ（${WORK}/build-wayland）のconf/bblayers.confに以下を追加:
+ビルドディレクトリ（${WORK}/build-wayland）のconf/bblayers.confに以下を追加する。
 ```
 BBLAYERS += " ${TOPDIR}/../meta-browser "
 BBLAYERS += " ${TOPDIR}/../meta-openembedded/meta-gnome "
 ```
 
-ビルドディレクトリのconf/local.confに以下を追加:
+ビルドディレクトリのconf/local.confに以下を追加する。
 ```
 IMAGE_INSTALL_append = " firefox "
 IMAGE_INSTALL_append = " ttf-sazanami-gothic ttf-sazanami-mincho "

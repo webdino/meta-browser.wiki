@@ -224,6 +224,12 @@ IMAGE_INSTALL_append = " firefox "
 IMAGE_INSTALL_append = " ttf-sazanami-gothic ttf-sazanami-mincho "
 ```
 
+また、GPUアクセラレーションを有効化したい場合は、local.confに以下を追加する
+（現時点では強制的にフルスクリーンになる）。
+```
+PACKAGECONFIG_append_pn-firefox = " egl "
+```
+
 以上の設定でrootfsイメージを再ビルドする。
 ```
 $ ${WORK}/build-wayland

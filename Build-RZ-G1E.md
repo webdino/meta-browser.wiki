@@ -212,10 +212,18 @@ $ cd meta-browser
 $ git checkout firefox-45.0esr
 ```
 
+また、標準で提供されるGTK+-3.10ではWayland対応が十分ではないため、できるだけ新しいGTK+を使用した方が良い。
+以下のレシピを使用すると、GTK+-3.18に更新することができる。まだバグは多いが、GTK+-3.10よりは動作が改善する。
+```
+$ cd ${WORK}
+$ git clone https://github.com/ashie/meta-mozwayland.git
+```
+
 ビルドディレクトリ（${WORK}/build-wayland）のconf/bblayers.confに以下を追加する。
 ```
 BBLAYERS += " ${TOPDIR}/../meta-browser "
 BBLAYERS += " ${TOPDIR}/../meta-openembedded/meta-gnome "
+BBLAYERS += " ${TOPDIR}/../meta-mozwayland "
 ```
 
 ビルドディレクトリのconf/local.confに以下を追加する。

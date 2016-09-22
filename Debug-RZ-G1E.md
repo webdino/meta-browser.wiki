@@ -9,12 +9,12 @@
 ### デバッグ環境の構築
 
 ブートイメージの作成までは[FirefoxおよびB2Gビルド手順（ルネサスRZ G1E）](Build-RZ-G1E)参照。
-ブートイメージを作成する際、conf/local.confを以下のようにしてデバッグツールとデバッグシンボルを入れておくと良い:
+ブートイメージを作成する際、conf/local.confを以下のようにしてデバッグツールやプロファイリングツール、デバッグシンボルを入れておくと良い:
 
 ```
-IMAGE_INSTALL_append = " firefox firefox-dbg b2g b2g-dbg gaia gaia-tv "
+IMAGE_INSTALL_append = " firefox b2g gaia gaia-tv "
 IMAGE_INSTALL_append = " ttf-sazanami-gothic ttf-sazanami-mincho "
-EXTRA_IMAGE_FEATURES_append = " tools-debug "
+EXTRA_IMAGE_FEATURES_append = " dbg-pkgs debug-tweaks tools-debug tools-profile "
 ```
 
 次に、ホスト用のSDKをビルドする

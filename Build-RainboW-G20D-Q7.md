@@ -1,0 +1,21 @@
+# FirefoxおよびB2Gビルド手順（iWave RainboW-G20D Q7）
+
+## BSPのビルド
+
+ハードウェアに同梱のドキュメント通りの手順でビルドする。
+
+ただし、RZ/G1E StarterKitの手順で示されている以下の手順が記されていない。
+これを行わないと、Firefoxをビルドすることができない。
+
+[Build-RZ-G1E#yoctoレシピのセットアップ](Build-RZ-G1E#yoctoレシピのセットアップ)より:
+```
+$ cd $WORK/poky
+$ git checkout -b tmp yocto-1.6.1
+$ git cherry-pick 17daa2ba6280304771c5fe52b94eb56f0c087490
+$ git cherry-pick 8e0c54cd0e82ffe120f84f495101cd29e6fd06bf
+```
+
+## Firefoxのビルド
+
+[Build-RZ-G1E#firefoxb2gのビルド方法](Build-RZ-G1E#firefoxb2gのビルド方法)と同様の手順でビルドできる。
+

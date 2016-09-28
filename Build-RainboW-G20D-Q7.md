@@ -19,3 +19,8 @@ $ git cherry-pick 8e0c54cd0e82ffe120f84f495101cd29e6fd06bf
 
 [Build-RZ-G1E#firefoxb2gのビルド方法](Build-RZ-G1E#firefoxb2gのビルド方法)と同様の手順でビルドできる。
 
+## SDKのビルド
+
+SDKのビルドもRZ/G1E StarterKitの場合([Debug-RZ-G1E#デバッグ環境の構築](Debug-RZ-G1E#デバッグ環境の構築))と同様だが、少しリビジョンが古く、ソースのダウンロードに失敗する。meta-renesasの以下の修正を適用すればビルドできるものと思われる(未確認)。
+
+https://github.com/renesas-rz/meta-renesas/commit/240b1c9a3af121ece08505ed07cf95e9584d40dc

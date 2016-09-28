@@ -26,7 +26,7 @@ WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://git
 
 ### Renesas RZ/G1M
 
-* [iWave RZ/G1M Q7 開発キット (RainboW-G20D Q7) ビルド手順](Build-RZ-G1E)
+* [iWave RZ/G1M Q7 開発キット (RainboW-G20D Q7) ビルド手順](Build-RainboW-G20D-Q7)
 
 ### Tips
 

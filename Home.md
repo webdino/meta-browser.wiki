@@ -24,6 +24,10 @@ WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://git
 * [RZ/G1E StarterKit デバッグ手順](Debug-RZ-G1E)
 * [RZ/G1E StarterKit 設定Tips](Build-RZ-G1E)
 
+### Renesas RZ/G1M
+
+* [iWave RZ/G1M Q7 開発キット (RainboW-G20D Q7) ビルド手順](Build-RZ-G1E)
+
 ### Tips
 
 * [Bitbake Tips](Tips-bitbake)

@@ -1,5 +1,7 @@
 # Armadillo-EVA 1500 ビルドTips
 
+本ボードについては入手したYoctoレシピが古く、アクセラレーションが効かないX11版しかビルドできていないため、参考情報のみ掲載する。
+
 ## 情報源
 
 * 製品情報: http://armadillo.atmark-techno.com/armadillo-eva-1500

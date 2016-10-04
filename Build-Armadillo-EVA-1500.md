@@ -1,0 +1,11 @@
+# Armadillo-EVA 1500 ビルドTips
+
+## 情報源
+
+* 製品情報: http://armadillo.atmark-techno.com/armadillo-eva-1500
+* ドキュメント等: http://armadillo.atmark-techno.com/armadillo-eva-1500/downloads
+* Yoctoレシピ: http://armadillo.atmark-techno.com/news/20141212/yocto
+    * 上記ページからアットマークテクノにCDメディアを請求する必要がある
+
+## Tips
+

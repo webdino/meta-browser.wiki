@@ -51,4 +51,23 @@ index 14961e9..25e7156 100644
 +SRC_URI[file2.sha256sum] = "e7159c88185df60a0dbb28583815067c31285a1f1d4652f6752a7329ccb534d1"
 ```
 
+### SDブート
 
+ブートローダはubootではなくHermit-Atというものが使われている。
+
+* http://armadillo.atmark-techno.com/files/downloads/armadillo-eva-1500/document/armadillo-eva-1500_product_manual_ja-1.1.2.pdf
+
+SDブートに変更するには、上記ドキュメントを10章を参考に進めれば良い。
+まず、Hermitで以下のように設定を変更する（1パーティションにカーネルとrootfsを両方入れる場合）。
+
+```
+hermit> setbootdevice mmcblk1p1
+hermit> setenv console=ttySC3,115200 mem=768M root=/dev/mmcblk1p1
+```
+
+なお、Hermitを保守モードで起動するにはディップスイッチSW2の8をONにする（上記ドキュメントの13.22.1. 参照）。
+
+SDカードはext3パーティションを一つ作成（上記の例の場合）し、カーネルとルートFSを配置する。
+
+* カーネル: Yoctoビルドティレクトリのtmp/deploy/images/Image を boot 以下に配置
+* ルートFS: Yoctoビルドティレクトリのtmp/deploy/images/*.rootfs.tar.bz2 を展開

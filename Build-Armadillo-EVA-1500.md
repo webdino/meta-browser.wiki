@@ -12,3 +12,43 @@
 
 ## Tips
 
+### BSPのビルドエラー
+
+本プロジェクトでビルドしたときにはビルドエラーが発生し、以下の2点の修正が必要だった。
+
+* meta-linaroでgccのダウンロード先が移動している。
+
+```diff
+diff --git a/meta-linaro-toolchain/recipes-devtools/gcc/gcc-linaro-4.7.inc b/meta-linaro-toolchain/recipes-devtools/gcc/gcc-linaro-4.7.inc
+index 13fac41..2cd390c 100644
+--- a/meta-linaro-toolchain/recipes-devtools/gcc/gcc-linaro-4.7.inc
++++ b/meta-linaro-toolchain/recipes-devtools/gcc/gcc-linaro-4.7.inc
+@@ -8,7 +8,7 @@ BINV = "4.7.4"
+ 
+ FILESPATH = "${@base_set_filespath([ '${FILE_DIRNAME}/gcc-${PV}' ], d)}"
+ 
+-SRC_URI = "http://releases.linaro.org/${MMYY}/components/toolchain/gcc-linaro/${BASEPV}/gcc-${PV}-${RELEASE}.tar.bz2 \
++SRC_URI = "http://releases.linaro.org/archive/${MMYY}/components/toolchain/gcc-linaro/${BASEPV}/gcc-${PV}-${RELEASE}.tar.bz2 \
+           file://gcc-4.3.1-ARCH_FLAGS_FOR_TARGET.patch \
+           file://64bithack.patch \
+           file://optional_libstdc.patch \
+```
+
+* meta-renesas-proprietaryで、OpenMAX_IL_1_1_2_Header.zipのチェックサムが一致しない。アップストリームでファイルの内容がファイル名を変えないで変更されているようだ。
+
+```diff
+diff --git a/meta-armadilloeva1500-proprietary/recipes-multimedia/gstreamer/gst-openmax_0.10.1.bbappend b/meta-armadilloeva1500-proprietary/recipes-multimedia/gstream
+index 14961e9..25e7156 100644
+--- a/meta-armadilloeva1500-proprietary/recipes-multimedia/gstreamer/gst-openmax_0.10.1.bbappend
++++ b/meta-armadilloeva1500-proprietary/recipes-multimedia/gstreamer/gst-openmax_0.10.1.bbappend
+@@ -33,5 +33,5 @@ SRC_URI = "http://gstreamer.freedesktop.org/src/gst-openmax/gst-openmax-${PV}.ta
+ 
+ SRC_URI[file1.md5sum] = "4d0370bfe99dea20918c84347abadb4e"
+ SRC_URI[file1.sha256sum] = "9074d5a0591995133d19cfb15144f19664f902c1623f996595695cf2c2070e1f"
+-SRC_URI[file2.md5sum] = "f8ac8d7272abdbe1980eeac8d03338e8"
+-SRC_URI[file2.sha256sum] = "9e8aee85f37946202ff15a52836233f983e90a751c0816ba341ba0c1ffedf99e"
++SRC_URI[file2.md5sum] = "402a7600397c341895cfecbbe1f4e028"
++SRC_URI[file2.sha256sum] = "e7159c88185df60a0dbb28583815067c31285a1f1d4652f6752a7329ccb534d1"
+```
+
+

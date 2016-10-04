@@ -70,7 +70,7 @@ hermit> setenv console=ttySC3,115200 mem=768M root=/dev/mmcblk1p1
 SDカードはext3パーティションを一つ作成（上記の例の場合）し、カーネルとルートFSを配置する。
 
 * カーネル: Yoctoビルドティレクトリのtmp/deploy/images/Image を boot 以下に配置
-* ルートFS: Yoctoビルドティレクトリのtmp/deploy/images/core-image-x11-*.rootfs.tar.bz2 を展開
+* ルートFS: Yoctoビルドティレクトリのtmp/deploy/images/core-image-x11-armadilloeva1500.rootfs.tar.bz2 を展開
 
 ### タッチパネルの有効化
 

@@ -71,3 +71,84 @@ SDカードはext3パーティションを一つ作成（上記の例の場合�
 
 * カーネル: Yoctoビルドティレクトリのtmp/deploy/images/Image を boot 以下に配置
 * ルートFS: Yoctoビルドティレクトリのtmp/deploy/images/*.rootfs.tar.bz2 を展開
+
+### タッチパネルの有効化
+
+LCDとタッチパネルの有効化はレシピとしては用意されておらず、手動でカーネルコンフィグを変更する必要があった。レシピに以下のようなパッチを当てて有効化した。
+
+* LCD
+
+```diff
+diff -Nur meta-renesas-bak/meta-armadilloeva1500/recipes-kernel/linux/linux-yocto/1003-armadillo-enable-lcd.patch meta-renesas/meta-armadilloeva1500/recipes-kernel/linux/linux-yocto/1003-armadillo-enable-lcd.patch
+--- meta-renesas-bak/meta-armadilloeva1500/recipes-kernel/linux/linux-yocto/1003-armadillo-enable-lcd.patch     1970-01-01 09:00:00.000000000 +0900
++++ meta-renesas/meta-armadilloeva1500/recipes-kernel/linux/linux-yocto/1003-armadillo-enable-lcd.patch 2016-04-15 16:57:04.382187864 +0900
+@@ -0,0 +1,20 @@
++commit 184e6d2d69ba518082a125b2dc0c5d958504bc18
++Author: Takuro Ashie <ashie@clear-code.com>
++Date:   Fri Apr 15 16:55:18 2016 +0900
++
++    Enable LCD
++
++diff --git a/arch/arm/configs/armadilloeva1500_defconfig b/arch/arm/configs/armadilloeva1500_defconfig
++index 3446a00..f0b2aa2 100644
++--- a/arch/arm/configs/armadilloeva1500_defconfig
+++++ b/arch/arm/configs/armadilloeva1500_defconfig
++@@ -231,6 +231,9 @@ CONFIG_DRM_ADV7511=y
++ CONFIG_DRM_FBDEV_CRTC=y
++ CONFIG_DRM_FBDEV_CRTC_NUM=1
++ CONFIG_DRM_RCAR_DU=y
+++CONFIG_DRM_RCAR_LCD=y
+++CONFIG_DRM_RCAR_LCD_SCREEN_X=800
+++CONFIG_DRM_RCAR_LCD_SCREEN_Y=480
++ CONFIG_DRM_RCAR_LVDS=y
++ CONFIG_BACKLIGHT_LCD_SUPPORT=y
++ # CONFIG_LCD_CLASS_DEVICE is not set
+diff -Nur meta-renesas-bak/meta-armadilloeva1500/recipes-kernel/linux/linux-yocto_3.4.bb meta-renesas/meta-armadilloeva1500/recipes-kernel/linux/linux-yocto_3.4.bb
+--- meta-renesas-bak/meta-armadilloeva1500/recipes-kernel/linux/linux-yocto_3.4.bb      2016-04-15 17:37:27.134282202 +0900
++++ meta-renesas/meta-armadilloeva1500/recipes-kernel/linux/linux-yocto_3.4.bb  2016-04-15 16:58:08.142190346 +0900
+@@ -197,6 +197,7 @@
+ SRC_URI += "file://0177-Linux-3.4.81-ae1500-at1.patch"
+ SRC_URI += "file://1001-drm-rcar-du-Remove-dotclock-invertion-in-interlaced-.patch"
+ SRC_URI += "file://1002-ARM-shmobile-armadilloeva1500-update-defconfig.patch"
++SRC_URI += "file://1003-armadillo-enable-lcd.patch"
+ 
+ S = "${WORKDIR}/git"
+
+```
+
+* タッチパネル
+```diff
+diff -Nur meta-renesas-bak/meta-armadilloeva1500/recipes-kernel/linux/linux-yocto/1004-enable-single-touch.patch meta-renesas/meta-armadilloeva1500/recipes-kernel/linux/linux-yocto/1004-enable-single-touch.patch
+--- meta-renesas-bak/meta-armadilloeva1500/recipes-kernel/linux/linux-yocto/1004-enable-single-touch.patch      1970-01-01 09:00:00.000000000 +0900
++++ meta-renesas/meta-armadilloeva1500/recipes-kernel/linux/linux-yocto/1004-enable-single-touch.patch  2016-04-18 16:19:32.396193001 +0900
+@@ -0,0 +1,18 @@
++commit 744aa609c6b8004a35d4b0531d135bb8e5b1a73b
++Author: Takuro Ashie <ashie@clear-code.com>
++Date:   Mon Apr 18 16:18:29 2016 +0900
++
++    Enable touch screen on X11
++
++diff --git a/arch/arm/configs/armadilloeva1500_defconfig b/arch/arm/configs/armadilloeva1500_defconfig
++index f0b2aa2..b9ecbfe 100644
++--- a/arch/arm/configs/armadilloeva1500_defconfig
+++++ b/arch/arm/configs/armadilloeva1500_defconfig
++@@ -166,6 +166,7 @@ CONFIG_KEYBOARD_GPIO=y
++ # CONFIG_INPUT_MOUSE is not set
++ CONFIG_INPUT_TOUCHSCREEN=y
++ CONFIG_TOUCHSCREEN_ST1232=y
+++CONFIG_TOUCHSCREEN_ST1232_SINGLETOUCH=y
++ # CONFIG_SERIO is not set
++ # CONFIG_LEGACY_PTYS is not set
++ CONFIG_SERIAL_8250=y
+diff -Nur meta-renesas-bak/meta-armadilloeva1500/recipes-kernel/linux/linux-yocto_3.4.bb meta-renesas/meta-armadilloeva1500/recipes-kernel/linux/linux-yocto_3.4.bb
+--- meta-renesas-bak/meta-armadilloeva1500/recipes-kernel/linux/linux-yocto_3.4.bb      2016-04-18 16:53:34.732272526 +0900
++++ meta-renesas/meta-armadilloeva1500/recipes-kernel/linux/linux-yocto_3.4.bb  2016-04-18 16:21:08.540196745 +0900
+@@ -198,6 +198,7 @@
+ SRC_URI += "file://1001-drm-rcar-du-Remove-dotclock-invertion-in-interlaced-.patch"
+ SRC_URI += "file://1002-ARM-shmobile-armadilloeva1500-update-defconfig.patch"
+ SRC_URI += "file://1003-armadillo-enable-lcd.patch"
++SRC_URI += "file://1004-enable-single-touch.patch"
+ 
+ S = "${WORKDIR}/git"
+ 
+```

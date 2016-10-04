@@ -84,7 +84,7 @@ diff -Nur meta-renesas-bak/meta-armadilloeva1500/recipes-kernel/linux/linux-yoct
 +++ meta-renesas/meta-armadilloeva1500/recipes-kernel/linux/linux-yocto/1003-armadillo-enable-lcd.patch 2016-04-15 16:57:04.382187864 +0900
 @@ -0,0 +1,20 @@
 +commit 184e6d2d69ba518082a125b2dc0c5d958504bc18
-+Author: Takuro Ashie <ashie@clear-code.com>
++Author: Takuro Ashie <ashie@homa.ne.jp>
 +Date:   Fri Apr 15 16:55:18 2016 +0900
 +
 +    Enable LCD
@@ -123,7 +123,7 @@ diff -Nur meta-renesas-bak/meta-armadilloeva1500/recipes-kernel/linux/linux-yoct
 +++ meta-renesas/meta-armadilloeva1500/recipes-kernel/linux/linux-yocto/1004-enable-single-touch.patch  2016-04-18 16:19:32.396193001 +0900
 @@ -0,0 +1,18 @@
 +commit 744aa609c6b8004a35d4b0531d135bb8e5b1a73b
-+Author: Takuro Ashie <ashie@clear-code.com>
++Author: Takuro Ashie <ashie@homa.ne.jp>
 +Date:   Mon Apr 18 16:18:29 2016 +0900
 +
 +    Enable touch screen on X11

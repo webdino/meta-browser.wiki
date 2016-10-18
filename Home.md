@@ -29,6 +29,10 @@ WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://git
 * [iWave RZ/G1M Q7 開発キット (RainboW-G20D Q7) ビルド手順](Build-RainboW-G20D-Q7)
 * [Armadillo-EVA 1500 ビルドTips](Build-Armadillo-EVA 1500)
 
+### DragonBoard 410c
+
+* [DragonBoard 410c ビルド手順](Build-DragonBoard-410c)
+
 ### Tips
 
 * [Bitbake Tips](Tips-bitbake)

@@ -74,3 +74,27 @@ mode=1280x720
  
    stop)
 ```
+
+### 時刻合わせ
+
+時刻合わせをしておかないと、httpsで証明書の有効期限を正しく判別できないので通信できない。
+
+時刻合わせは`rdate`コマンドで行うのが楽。
+
+```
+$ rdate [Timeプロトコルサーバのホスト名またはIPアドレス]
+```
+
+サーバは`rdate server`などでググれば見つかる。
+
+タイムゾーンの設定は、local.confに以下を追加してtzdataをインストールし
+```
+IMAGE_INSTALL_append = " tzdata "
+```
+
+実機側で/etc/localtimeのシンボリックリンクを変更する。
+```
+$ ln -sf /usr/share/zoneinfo/Asia/Tokyo /etc/localtime
+```
+
+ビルド時にタイムゾーンを設定する定型的な方法というのは無いようだ。

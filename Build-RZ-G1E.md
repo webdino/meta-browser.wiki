@@ -23,7 +23,6 @@ sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib \
 各リポジトリのcloneおよびcheckout
 ```
 $ export WORK=${HOME}/Projects/rz-g1-bsp
-$ mkdir -p $WORK
 $ mkdir -p $WORK/proprietary
 $ cd $WORK
 

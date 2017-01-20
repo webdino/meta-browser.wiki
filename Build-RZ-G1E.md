@@ -7,7 +7,7 @@
 * http://elinux.org/RZ-G/Boards/Yocto
 
 BSPのビルドについては基本的に上記の通り行えば良い。
-以下、2016-07-25時点でのビルド例を示す。
+以下、2017-01-20時点でのビルド例を示す。
 
 ### ビルド環境のセットアップ
 
@@ -42,6 +42,14 @@ $ git checkout -b tmp dca466c074c9a35bc0133e7e0d65cca0731e2acf
 
 $ cd $WORK/meta-linaro
 $ git checkout -b tmp 8a0601723c06fdb75e62aa0f0cf15fc9d7d90167
+```
+
+Wayland版をビルドする場合は、上記に加えて下記を実行する。
+
+```
+$ cd $WORK/meta-renesas
+$ git checkout -b tmp f4e910fcb0b931ee39529cc77d608f2127c6f579
+
 ```
 
 続いて、プロプライエタリドライバのセットアップ。
@@ -195,7 +203,7 @@ $ bitbake core-image-x11
 
 ### Wayland版rootfsイメージの作成方法
 
-2016-09-27時点ではまだB2Gは動作していない。
+2017-01-20時点ではまだB2Gは動作していない。
 
 ICUのレシピを53.1に上げる（下記のmeta-mozwaylandレイヤを使用する場合は必要ない）。
 

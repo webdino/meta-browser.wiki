@@ -30,7 +30,7 @@ $ cd $WORK
 $ git clone git://git.yoctoproject.org/poky
 $ git clone git://git.openembedded.org/meta-openembedded
 $ git clone git://git.linaro.org/openembedded/meta-linaro.git
-$ git clone https://github.com/renesas-rz/meta-renesas
+$ git clone git://github.com/renesas-rz/meta-renesas
 
 $ cd $WORK/poky
 $ git checkout -b tmp yocto-1.6.1

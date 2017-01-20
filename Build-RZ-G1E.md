@@ -179,14 +179,13 @@ Firefox/B2Gのレシピをcloneする。
 ```
 $ cd ${WORK}
 $ git clone https://github.com/mozilla-japan/meta-browser
-$ git checkout -b firefox-and-b2g origin/firefox-45.0esr
+$ git checkout -b firefox-and-b2g origin/gem-firefox-45.6.0esr
 $ git merge origin/b2g
 ```
 
 ビルドディレクトリ（${WORK}/build-x11）のconf/bblayers.confに以下を追加する。
 ```
 BBLAYERS += "${TOPDIR}/../meta-browser"
-BBLAYERS += "${TOPDIR}/../meta-openembedded/meta-gnome"
 ```
 
 ビルドディレクトリのconf/local.confに以下を追加する。
@@ -222,7 +221,6 @@ $ git clone https://github.com/mozilla-japan/meta-gecko-embedded
 ビルドディレクトリ（${WORK}/build-wayland）のconf/bblayers.confに以下を追加する。
 ```
 BBLAYERS += " ${TOPDIR}/../meta-browser "
-BBLAYERS += " ${TOPDIR}/../meta-openembedded/meta-gnome "
 BBLAYERS += " ${TOPDIR}/../meta-gecko-embedded/meta-poky "
 ```
 

@@ -203,35 +203,27 @@ $ bitbake core-image-x11
 
 ### Wayland版rootfsイメージの作成方法
 
-2017-01-20時点ではまだB2Gは動作していない。
-
-ICUのレシピを53.1に上げる（下記のmeta-mozwaylandレイヤを使用する場合は必要ない）。
-
-```
-$ cd ${WORK}/poky
-$ git cherry-pick f9421caf32504d6716a8caa0c4de8c64e8b4f570
-```
+2017-01-20時点ではまだB2Gは動作していないため、Firefoxについてのみ記載する。
 
 Firefoxのレシピをcloneする。
 ```
 $ cd ${WORK}
-$ git clone https://github.com/mozilla-japan/meta-browser.git
+$ git clone https://github.com/mozilla-japan/meta-browser
 $ cd meta-browser
-$ git checkout firefox-45.0esr
+$ git checkout gem-firefox-45.6.0esr
 ```
 
-また、標準で提供されるGTK+-3.10ではWayland対応が十分ではないため、できるだけ新しいGTK+を使用した方が良い。
-以下のレシピを使用すると、GTK+-3.18に更新することができる。まだバグは多いが、GTK+-3.10よりは動作が改善する。
+次に、標準で提供されるGTK+-3.10ではWayland対応が十分ではないため、以下のレシピを使用してGTK+-3.18に更新する。まだいくつかバグは存在はするが、GTK+-3.10と比較すると大きく動作が改善する。
 ```
 $ cd ${WORK}
-$ git clone https://github.com/ashie/meta-mozwayland.git
+$ git clone https://github.com:mozilla-japan/meta-gecko-embedded
 ```
 
 ビルドディレクトリ（${WORK}/build-wayland）のconf/bblayers.confに以下を追加する。
 ```
 BBLAYERS += " ${TOPDIR}/../meta-browser "
 BBLAYERS += " ${TOPDIR}/../meta-openembedded/meta-gnome "
-BBLAYERS += " ${TOPDIR}/../meta-mozwayland "
+BBLAYERS += " ${TOPDIR}/../meta-gecko-embedded/meta-poky "
 ```
 
 ビルドディレクトリのconf/local.confに以下を追加する。

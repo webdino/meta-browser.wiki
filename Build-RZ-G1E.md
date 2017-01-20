@@ -178,7 +178,7 @@ Firefox/B2Gのレシピをcloneする。
 以下の例ではFirefoxとB2Gを同一イメージに入れるために、それぞれのブランチをマージして一つにまとめている。
 ```
 $ cd ${WORK}
-$ git clone https://github.com/mozilla-japan/meta-browser.git
+$ git clone https://github.com/mozilla-japan/meta-browser
 $ git checkout -b firefox-and-b2g origin/firefox-45.0esr
 $ git merge origin/b2g
 ```
@@ -216,7 +216,7 @@ $ git checkout gem-firefox-45.6.0esr
 次に、標準で提供されるGTK+-3.10ではWayland対応が十分ではないため、以下のレシピを使用してGTK+-3.18に更新する。まだいくつかバグは存在はするが、GTK+-3.10と比較すると大きく動作が改善する。
 ```
 $ cd ${WORK}
-$ git clone https://github.com:mozilla-japan/meta-gecko-embedded
+$ git clone https://github.com/mozilla-japan/meta-gecko-embedded
 ```
 
 ビルドディレクトリ（${WORK}/build-wayland）のconf/bblayers.confに以下を追加する。

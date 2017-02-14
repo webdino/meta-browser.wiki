@@ -43,6 +43,15 @@ $ cd $WORK/meta-linaro
 $ git checkout -b tmp 8a0601723c06fdb75e62aa0f0cf15fc9d7d90167
 ```
 
+一箇所、ツールチェーンのダウンロード先が変更されているので修正する。
+
+$WORK/meta-linaro/meta-linaro-toolchain/recipes-devtools/gcc/gcc-linaro-4.8.inc:
+
+```diff
+-SRC_URI = "https://releases.linaro.org/${MMYY}/components/toolchain/gcc-linaro/${BASEPV}/gcc-${PV}-${RELEASE}.tar.xz \
++SRC_URI = "https://releases.linaro.org/archive/${MMYY}/components/toolchain/gcc-linaro/${BASEPV}/gcc-${PV}-${RELEASE}.tar.xz \
+```
+
 Wayland版をビルドする場合は、上記に加えて下記を実行する。
 
 ```

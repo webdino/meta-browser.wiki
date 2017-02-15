@@ -12,7 +12,7 @@ BSPのビルドについては基本的に上記の通り行えば良い。
 ### ビルド環境のセットアップ
 
 1. Ubuntu 14.04を適当なビルドマシンにインストール
-2. BSPのビルドに必要なパッケージをインストールする。
+2. 必要なパッケージをインストール
 ```
 $ sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib \
      build-essential chrpath socat libsdl1.2-dev xterm autoconf2.13

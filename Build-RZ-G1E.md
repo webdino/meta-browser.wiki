@@ -136,9 +136,8 @@ $ sudo gparted /dev/sdb
 
 SDカードにファイルをコピー（以下はX11の場合の例）
 ```
-sudo mount /dev/sdb1 /mnt/sd
 sudo mkdir -p /mnt/sd
-sudo mount /mnt/sd /dev/sdb
+sudo mount /dev/sdb1 /mnt/sd
 sudo mkdir -p /mnt/sd/boot
 sudo cp "${WORK}/build-wayland/tmp/deploy/images/skrzg1e/uImage+dtb" /mnt/sd/boot/
 sudo tar -xjf "${WORK}/build-wayland/tmp/deploy/images/skrzg1e/core-image-x11-skrzg1e.tar.bz2" -C /mnt/sd

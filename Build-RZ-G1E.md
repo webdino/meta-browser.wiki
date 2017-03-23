@@ -246,8 +246,7 @@ GPUアクセラレーションを有効化したい場合は、local.confに以�
 PACKAGECONFIG_append_pn-firefox = " egl "
 ```
 
-OpenMAXによるH.264再生のアクセラレーションを有効化したい場合は、local.confに以下を追加する
-（現時点では強制的にフルスクリーンになる）。
+OpenMAXによるH.264再生のアクセラレーションを有効化したい場合は、local.confに以下を追加する。
 ```
 PACKAGECONFIG_append_pn-firefox = " openmax "
 ```

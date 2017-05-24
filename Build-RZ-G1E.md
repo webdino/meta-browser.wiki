@@ -276,6 +276,13 @@ $ ssh root@[実機のIPアドレス]
 
 ## 参考情報
 
+### インターフェースの日本語化
+
+以下の手順でインタフェースを日本語に変更できる
+
+* bitbakeで`firefox-l10n-ja`をインストールする
+* [言語パックで Firefox のインターフェースを他の言語にする](https://support.mozilla.org/ja/kb/use-firefox-interface-other-languages-language-pack)を参考に設定を変更する
+
 ### git-repo用manifest
 
 BSPのリポジトリのセットアップを手動で行うのは面倒なので、clone〜checkoutについてはrepoコマンド用のmanifestを用意してみた。

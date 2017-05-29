@@ -146,3 +146,56 @@ ubootのコンソールに入るので、以下を実行:
 > saveenv
 ```
 リセットボタンで再起動。問題が無ければOSが起動する。
+
+## Firefox/B2Gのビルド方法
+
+meta-gecko-embeddedおよびmeta-browser（Gecko Embedded版）をcloneする。
+```
+$ cd ${WORK}
+$ git clone -b yocto_2.0-upgrade-gtk https://github.com/mozilla-japan/meta-gecko-embedded.git
+$ git clone -b firefox-52.1esr https://github.com/mozilla-japan/meta-browser.git
+```
+
+ビルドディレクトリ（${WORK}/build-wayland）のconf/bblayers.confに以下を追加する。
+```
+BBLAYERS += " ${TOPDIR}/../meta-browser "
+BBLAYERS += " ${TOPDIR}/../meta-gecko-embedded/meta-poky-jethro "
+```
+
+ビルドディレクトリのconf/local.confに以下を追加する。
+```
+IMAGE_INSTALL_append = " firefox "
+IMAGE_INSTALL_append = " ttf-sazanami-gothic ttf-sazanami-mincho "
+```
+
+また、
+
+```
+DISTRO_FEATURES_remove = "x11"
+```
+
+となっている箇所を
+
+```
+DISTRO_FEATURES_append = "x11"
+```
+
+に変更する。
+
+更に、GPUアクセラレーションを有効化したい場合は、local.confに以下を追加する
+（現時点では強制的にフルスクリーンになる）。
+```
+PACKAGECONFIG_append_pn-firefox = " egl "
+```
+
+OpenMAXによるH.264再生のアクセラレーションを有効化したい場合は、local.confに以下を追加する。
+```
+PACKAGECONFIG_append_pn-firefox = " openmax "
+```
+
+
+以上の設定でrootfsイメージを再ビルドする。
+```
+$ cd ${WORK}/build-wayland
+$ bitbake core-image-weston
+```

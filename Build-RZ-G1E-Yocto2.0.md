@@ -35,7 +35,7 @@ $ cd $WORK
 $ git clone git://git.yoctoproject.org/poky
 $ git clone git://git.openembedded.org/meta-openembedded
 $ git clone git://git.linaro.org/openembedded/meta-linaro.git
-$ git clone -b yocto_2.0 https://github.com/renesas-rz/meta-renesas
+$ git clone -b yocto_2.0 https://github.com/renesas-rz/meta-renesas.git
 ```
 
 ```
@@ -48,6 +48,13 @@ $ git checkout -b tmp dc5634968b270dde250690609f0015f881db81f2
 $ cd $WORK/meta-linaro
 $ git checkout -b tmp 12993e6bc8658ee37d303d8d59007f8dd9ab2b30
 ```
+
+ただし、2017年5月29日現在で公開されているmeta-renesasにはgst-plugins-badのレシピに問題があり、環境によってはビルドができないことがある。ビルドが出来ない場合は以下の修正版を代わりに使用する。
+
+```
+git clone -b yocto_2.0-fix-gst-plugins-bad-build-issue https://github.com/ashie/meta-renesas.git
+```
+
 
 続いて、プロプライエタリドライバのセットアップ。
 以下からそれぞれ$WORK/proprietaryにダウンロード。

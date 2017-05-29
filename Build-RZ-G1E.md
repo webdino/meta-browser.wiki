@@ -55,14 +55,6 @@ $WORK/meta-linaro/meta-linaro-toolchain/recipes-devtools/gcc/gcc-linaro-4.8.inc:
 +SRC_URI = "https://releases.linaro.org/archive/${MMYY}/components/toolchain/gcc-linaro/${BASEPV}/gcc-${PV}-${RELEASE}.tar.xz \
 ```
 
-Wayland版をビルドする場合は、上記に加えて下記を実行する。
-
-```
-$ cd $WORK/meta-renesas
-$ git checkout -b tmp f4e910fcb0b931ee39529cc77d608f2127c6f579
-
-```
-
 続いて、プロプライエタリドライバのセットアップ。
 以下からそれぞれ$WORK/proprietaryにダウンロード。
 

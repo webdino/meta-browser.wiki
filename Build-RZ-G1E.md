@@ -113,7 +113,7 @@ $ bitbake core-image-weston
 ### 情報源
 
 * http://elinux.org/RZ-G/Boards/Yocto の以下の章を参照
-    * Loading kernel and rootfs from microSD card
+    * [Loading kernel and rootfs from microSD card](http://elinux.org/RZ-G/Boards/Yocto#Loading_kernel_and_rootfs_from_microSD_card)
 
 ### ブート用SDカードの作成例
 

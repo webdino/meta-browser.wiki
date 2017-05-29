@@ -66,3 +66,19 @@ $ cd $WORK/meta-renesas/meta-rzg1
 $ ./copy_gfx_software_skrzg1e.sh ../../proprietary
 $ ./copy_mm_software_lcb.sh ../../proprietary
 ```
+
+### BSPのビルド: Waylandの場合
+
+シェル環境のセットアップ・設定ファイルのコピー
+
+```
+$ cd $WORK
+$ source poky/oe-init-build-env build-wayland (ビルドディレクトリをbuild-waylandとする)
+$ cp ../meta-renesas/meta-rzg1/templates/skrzg1e/bblayers.conf ./conf
+$ cp ../meta-renesas/meta-rzg1/templates/skrzg1e/local-wayland.conf ./conf/local.conf
+```
+
+ビルド
+```
+$ bitbake core-image-weston
+```

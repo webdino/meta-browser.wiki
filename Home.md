@@ -4,11 +4,17 @@
 
 ## ブランチ
 
-WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://github.com/OSSystems/meta-browser)がメジャーですので、将来的にそこに取り込んでもらうことを目論んでいます。このため、Firefox 45ESRとB2Gはそれぞれ別ブランチで管理しています。
+WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://github.com/OSSystems/meta-browser)がメジャーですので、将来的にそこに取り込んでもらうことを目論んでいます。
 
-現在は以下のブランチが存在しています。
+現在はOSSystems版をベースにWayland対応やアクセラレーション有効化パッチを追加した版を以下のブランチで管理しています。
 
-* [gem-firefox-45.6.0esr](https://github.com/mozilla-japan/meta-browser/tree/gem-firefox-45.6.0esr): OSSystems版をベースにWayland対応やアクセラレーション有効化パッチを追加
+* [gem-firefox-45.6.0esr](https://github.com/mozilla-japan/meta-browser/tree/gem-firefox-45.6.0esr)
+* [gem-firefox-45.9.0esr](https://github.com/mozilla-japan/meta-browser/tree/gem-firefox-45.9.0esr)
+* [firefox-52.1esr](https://github.com/mozilla-japan/meta-browser/tree/gem-firefox-52.1.esr)
+    * OSSystems版にはまだFirefox 52のレシピが存在しないため、独自にバージョンアップした版を用意しています。
+
+B2Gをビルドできるようにしたブランチも存在しますが、upstreamで開発が終了しているため、当レシピもメンテナンスを終了しています。
+
 * [b2g](https://github.com/mozilla-japan/meta-browser/tree/b2g)
 
 ## ビルド・設定手順

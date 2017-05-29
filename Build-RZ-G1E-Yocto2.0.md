@@ -36,16 +36,17 @@ $ git clone git://git.yoctoproject.org/poky
 $ git clone git://git.openembedded.org/meta-openembedded
 $ git clone git://git.linaro.org/openembedded/meta-linaro.git
 $ git clone -b yocto_2.0 https://github.com/renesas-rz/meta-renesas
+```
 
 ```
-cd $WORK/poky
-git checkout -b tmp 3b223f75eec1738fbc913858e8e11c8305e3edcb
+$ cd $WORK/poky
+$ git checkout -b tmp 3b223f75eec1738fbc913858e8e11c8305e3edcb
 
-cd $WORK/meta-openembedded
-git checkout -b tmp dc5634968b270dde250690609f0015f881db81f2
+$ cd $WORK/meta-openembedded
+$ git checkout -b tmp dc5634968b270dde250690609f0015f881db81f2
 
-cd $WORK/meta-linaro
-git checkout -b tmp 12993e6bc8658ee37d303d8d59007f8dd9ab2b30
+$ cd $WORK/meta-linaro
+$ git checkout -b tmp 12993e6bc8658ee37d303d8d59007f8dd9ab2b30
 ```
 
 続いて、プロプライエタリドライバのセットアップ。

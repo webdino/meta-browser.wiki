@@ -8,7 +8,7 @@ WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://git
 
 現在は以下のブランチが存在しています。
 
-* [gem-firefox-45.6.0esr](https://github.com/mozilla-japan/meta-browser/tree/gem-firefox-45.6.0esr)
+* [gem-firefox-45.6.0esr](https://github.com/mozilla-japan/meta-browser/tree/gem-firefox-45.6.0esr): OSSystems版をベースにWayland対応やアクセラレーション有効化パッチを追加
 * [b2g](https://github.com/mozilla-japan/meta-browser/tree/b2g)
 
 ## ビルド・設定手順

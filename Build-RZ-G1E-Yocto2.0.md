@@ -89,3 +89,60 @@ $ cp ../meta-renesas/meta-rzg1/templates/skrzg1e/local-wayland.conf ./conf/local
 ```
 $ bitbake core-image-weston
 ```
+
+## ブート用SDカード
+
+### 情報源
+
+* http://elinux.org/RZ-G/Boards/Yocto の以下の章を参照
+    * [Loading kernel and rootfs from microSD card](http://elinux.org/RZ-G/Boards/Yocto#Loading_kernel_and_rootfs_from_microSD_card)
+* 基本的に[Yocto-1.6の場合](https://github.com/mozilla-japan/meta-browser/wiki/Build-RZ-G1E#%E3%83%96%E3%83%BC%E3%83%88%E7%94%A8sd%E3%82%AB%E3%83%BC%E3%83%89)と同様だが、ブートデバイスが`mmcblk0`から`mmcblk1`に変更されている事に留意
+
+### ブート用SDカードの作成例
+
+SDカードのデバイスファイルとマウント先を仮にそれぞれ`/dev/sdb`および`/mnt/sd`とする。
+
+ext3パーティションの作成
+```
+$ sudo apt-get install gparted
+$ sudo gparted /dev/sdb
+(全領域をext3の1パーティションに割当)
+```
+
+SDカードにファイルをコピー
+```
+sudo mkdir -p /mnt/sd
+sudo mount /dev/sdb1 /mnt/sd
+sudo mkdir -p /mnt/sd/boot
+sudo cp "${WORK}/build-wayland/tmp/deploy/images/skrzg1e/uImage+dtb" /mnt/sd/boot/
+sudo tar -xjf "${WORK}/build-wayland/tmp/deploy/images/skrzg1e/core-image-weston-skrzg1e.tar.bz2" -C /mnt/sd
+sudo umount /mnt/sd
+```
+
+### シリアルコンソールのセットアップ
+
+ブート設定を確認・変更するため、シリアルコンソールでアクセスできるようにする。
+以下、GNU/Linuxでscreenを使用して接続する場合の例:
+
+screenをインストール
+```
+$ sudo apt-get install screen
+```
+実機のCN13 DEBUGと書かれたMicroUSB端子とPCのUSB端子を接続し、screenを実行
+```
+$ sudo screen /dev/ttyUSB0 38400
+```
+問題が無ければ、実機の電源投入後にコンソールに出力が表示される。
+
+なお、ブート設定やカーネルに手を入れるのでなければ、普段のデバッグはシリアルコンソールよりもsshの方が楽。
+
+### ブートオプションの設定
+
+SDカードを実機に挿入して電源投入。シリアルコンソールでスペースキーを押しっぱなしにしておく。
+ubootのコンソールに入るので、以下を実行:
+```
+> setenv bootcmd 'ext4load mmc 1:1 0x40007fc0 /boot/uImage+dtb; bootm 0x40007fc0'
+> setenv bootargs 'console=ttySC10,38400 ignore_loglevel rw rootfstype=ext3 root=/dev/mmcblk1p1 rootwait vmalloc=384M'
+> saveenv
+```
+リセットボタンで再起動。問題が無ければOSが起動する。

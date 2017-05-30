@@ -114,7 +114,7 @@ SDカードにファイルをコピー
 sudo mkdir -p /mnt/sd
 sudo mount /dev/sdb1 /mnt/sd
 sudo tar -xjf "${WORK}/build-wayland/tmp/deploy/images/skrzg1e/core-image-weston-skrzg1e.tar.bz2" -C /mnt/sd
-sudo cp "${WORK}/build-wayland/tmp/deploy/images/skrzg1e/uImage+dtb" /mnt/sd/boot/
+sudo cp "${WORK}/build-wayland/tmp/deploy/images/skrzg1e/uImage+dtb.r8a7745-skrzg1e" /mnt/sd/boot/uImage+dtb
 sudo umount /mnt/sd
 ```
 

@@ -146,7 +146,7 @@ ubootのコンソールに入るので、以下を実行:
 ```
 リセットボタンで再起動。問題が無ければOSが起動する。
 
-## Firefox/B2Gのビルド方法
+## Firefoxのビルド方法
 
 meta-gecko-embeddedおよびmeta-browser（Gecko Embedded版）をcloneする。
 ```

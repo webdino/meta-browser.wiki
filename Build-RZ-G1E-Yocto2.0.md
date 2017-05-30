@@ -82,7 +82,7 @@ $ ./copy_mm_software_lcb.sh ../../proprietary
 $ cd $WORK
 $ source poky/oe-init-build-env build-wayland (ビルドディレクトリをbuild-waylandとする)
 $ cp ../meta-renesas/meta-rzg1/templates/skrzg1e/bblayers.conf ./conf
-$ cp ../meta-renesas/meta-rzg1/templates/skrzg1e/local-wayland.conf ./conf/local.conf
+$ cp ../meta-renesas/meta-rzg1/templates/skrzg1e/local.conf ./conf/local.conf
 ```
 
 ビルド

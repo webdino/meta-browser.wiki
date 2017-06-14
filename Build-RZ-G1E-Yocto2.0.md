@@ -149,7 +149,7 @@ ubootのコンソールに入るので、以下を実行:
 meta-gecko-embeddedおよびmeta-browser（Gecko Embedded版）をcloneする。
 ```
 $ cd ${WORK}
-$ git clone -b yocto_2.0-upgrade-gtk https://github.com/mozilla-japan/meta-gecko-embedded.git
+$ git clone https://github.com/mozilla-japan/meta-gecko-embedded.git
 $ git clone -b firefox-52.1esr https://github.com/mozilla-japan/meta-browser.git
 ```
 

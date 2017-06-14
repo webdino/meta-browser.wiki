@@ -18,6 +18,20 @@ $ git cherry-pick 8e0c54cd0e82ffe120f84f495101cd29e6fd06bf
 
 [Build-RZ-G1E#firefoxb2gのビルド方法](Build-RZ-G1E#firefoxb2gのビルド方法)と同様の手順でビルドできる。
 
+## デモHTMLコンテンツ
+
+以下の設定を追加してcore-image-westonをビルドすると、HEMS（Home Energy Management System）をイメージしたデモHTMLコンテンツ[gem-tanzanite](https://github.com/gem-tanzanite/gem-tanzanite.github.io)を自動起動することができる。
+
+conf/bblayers.conf:
+```
+BBLAYERS += " ${TOPDIR}/../meta-gecko-embedded/meta-demo "
+```
+
+cont/local.conf
+```
+IMAGE_INSTALL_append = " gem-tanzanite-init "
+```
+
 ## SDKのビルド
 
 SDKのビルドも[RZ/G1E StarterKitの場合](Debug-RZ-G1E#デバッグ環境の構築)と同様だが、少しリビジョンが古く、ソースのダウンロードに失敗する。meta-renesasの以下と同様の修正でビルドできる。

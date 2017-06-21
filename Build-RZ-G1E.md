@@ -209,9 +209,7 @@ $ bitbake core-image-x11
 Firefoxのレシピをcloneする。
 ```
 $ cd ${WORK}
-$ git clone https://github.com/mozilla-japan/meta-browser
-$ cd meta-browser
-$ git checkout gem-firefox-45.6.0esr
+$ git clone -b gem-firefox-45.6.0esr https://github.com/mozilla-japan/meta-browser
 ```
 
 次に、標準で提供されるGTK+-3.10ではWayland対応が十分ではないため、以下のレシピを使用してGTK+-3.18に更新する。まだいくつかバグは存在はするが、GTK+-3.10と比較すると大きく動作が改善する。

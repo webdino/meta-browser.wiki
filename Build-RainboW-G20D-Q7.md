@@ -3,6 +3,7 @@
 ## BSPのビルド
 
 ハードウェアに同梱のドキュメント通りの手順でビルドする。
+または、現在はパッチが[meta-renesas](https://github.com/renesas-rz/meta-renesas/tree/master/meta-rzg1)にマージされているようなので、http://elinux.org/RZ-G/Boards/Yocto の手順でボード名を`iwg22m`とすることでもビルドできる。
 
 ただし、Firefoxをビルドするためには以下の手順を追加で行う必要がある。
 

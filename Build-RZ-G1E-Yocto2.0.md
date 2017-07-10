@@ -150,7 +150,7 @@ meta-gecko-embeddedおよびmeta-browser（Gecko Embedded版）をcloneする。
 ```
 $ cd ${WORK}
 $ git clone https://github.com/mozilla-japan/meta-gecko-embedded.git
-$ git clone -b firefox-52.1esr https://github.com/mozilla-japan/meta-browser.git
+$ git clone -b firefox-52.2esr https://github.com/mozilla-japan/meta-browser.git
 ```
 
 ビルドディレクトリ（${WORK}/build-wayland）のconf/bblayers.confに以下を追加する。

@@ -44,6 +44,9 @@ $ git checkout -b tmp dca466c074c9a35bc0133e7e0d65cca0731e2acf
 
 $ cd $WORK/meta-linaro
 $ git checkout -b tmp 8a0601723c06fdb75e62aa0f0cf15fc9d7d90167
+
+$ cd $WORK/meta-renesas
+$ git checkout -b tmp certified-linux-v1.0.0
 ```
 
 一箇所、ツールチェーンのダウンロード先が変更されているので修正する。

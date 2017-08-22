@@ -98,3 +98,6 @@ $ ln -sf /usr/share/zoneinfo/Asia/Tokyo /etc/localtime
 ```
 
 ビルド時にタイムゾーンを設定する定型的な方法というのは無いようだ。
+
+### DHCP
+ネットワークに接続しても HDCP で IP を拾ってくれないときは `udhcpc -q` コマンドで自動設定させる。IP がちゃんと取得できるようになったら `ifconfig` で IP を確認して `ssh root@IP.ADDR.OF.TARGET` にてログインする。

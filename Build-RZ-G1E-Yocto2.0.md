@@ -94,7 +94,7 @@ $ bitbake core-image-weston
 
 * http://elinux.org/RZ-G/Boards/Yocto の以下の章を参照
     * [Loading kernel and rootfs from microSD card](http://elinux.org/RZ-G/Boards/Yocto#Loading_kernel_and_rootfs_from_microSD_card)
-* 基本的に[Yocto-1.6の場合](https://github.com/mozilla-japan/meta-browser/wiki/Build-RZ-G1E#%E3%83%96%E3%83%BC%E3%83%88%E7%94%A8sd%E3%82%AB%E3%83%BC%E3%83%89)と同様だが、ブートデバイスが`mmcblk0`から`mmcblk1`に変更されている事に留意
+* 基本的に[Yocto-1.6の場合](https://github.com/webdino/meta-browser/wiki/Build-RZ-G1E#%E3%83%96%E3%83%BC%E3%83%88%E7%94%A8sd%E3%82%AB%E3%83%BC%E3%83%89)と同様だが、ブートデバイスが`mmcblk0`から`mmcblk1`に変更されている事に留意
 
 ### ブート用SDカードの作成例
 
@@ -149,8 +149,8 @@ ubootのコンソールに入るので、以下を実行:
 meta-gecko-embeddedおよびmeta-browser（Gecko Embedded版）をcloneする。
 ```
 $ cd ${WORK}
-$ git clone https://github.com/mozilla-japan/meta-gecko-embedded.git
-$ git clone -b firefox-52.3esr https://github.com/mozilla-japan/meta-browser.git
+$ git clone https://github.com/webdino/meta-gecko-embedded.git
+$ git clone -b firefox-52.3esr https://github.com/webdino/meta-browser.git
 ```
 
 ビルドディレクトリ（${WORK}/build-wayland）のconf/bblayers.confに以下を追加する。

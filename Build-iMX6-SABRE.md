@@ -15,4 +15,4 @@ TODO: 実際のビルド例を示す。
 
 ## FirefoxおよびB2Gのビルド
 
-[Wandboardの場合](https://github.com/mozilla-japan/meta-browser/wiki/Build-Wandboard#firefoxb2g%E3%81%AE%E3%83%93%E3%83%AB%E3%83%89)と同様。
+[Wandboardの場合](https://github.com/webdino/meta-browser/wiki/Build-Wandboard#firefoxb2g%E3%81%AE%E3%83%93%E3%83%AB%E3%83%89)と同様。

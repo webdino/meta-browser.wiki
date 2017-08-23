@@ -1,6 +1,6 @@
 # このリポジトリについて
 
-このリポジトリではFirefox 45ESRと[B2G](https://wiki.mozilla.org/B2G)のYoctoレシピを提供しています。Gecko (Firefox) を組み込み向けに移植するプロジェクト全体については [Gecko Embedded リポジトリ](https://github.com/mozilla-japan/gecko-embedded) を参照してください。
+このリポジトリではFirefox 45ESRと[B2G](https://wiki.mozilla.org/B2G)のYoctoレシピを提供しています。Gecko (Firefox) を組み込み向けに移植するプロジェクト全体については [Gecko Embedded リポジトリ](https://github.com/webdino/gecko-embedded) を参照してください。
 
 ## ブランチ
 
@@ -8,14 +8,14 @@ WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://git
 
 現在はOSSystems版をベースにWayland対応やアクセラレーション有効化パッチを追加した版を以下のブランチで管理しています。
 
-* [gem-firefox-45.6.0esr](https://github.com/mozilla-japan/meta-browser/tree/gem-firefox-45.6.0esr)
-* [gem-firefox-45.9.0esr](https://github.com/mozilla-japan/meta-browser/tree/gem-firefox-45.9.0esr)
-* [firefox-52.1esr](https://github.com/mozilla-japan/meta-browser/tree/gem-firefox-52.1.esr)
+* [gem-firefox-45.6.0esr](https://github.com/webdino/meta-browser/tree/gem-firefox-45.6.0esr)
+* [gem-firefox-45.9.0esr](https://github.com/webdino/meta-browser/tree/gem-firefox-45.9.0esr)
+* [firefox-52.1esr](https://github.com/webdino/meta-browser/tree/gem-firefox-52.1.esr)
     * OSSystems版にはまだFirefox 52のレシピが存在しないため、独自にバージョンアップした版を用意しています。
 
 B2Gをビルドできるようにしたブランチも存在しますが、upstreamで開発が終了しているため、当レシピもメンテナンスを終了しています。
 
-* [b2g](https://github.com/mozilla-japan/meta-browser/tree/b2g)
+* [b2g](https://github.com/webdino/meta-browser/tree/b2g)
 
 ## ビルド・設定手順
 
@@ -45,4 +45,4 @@ B2Gをビルドできるようにしたブランチも存在しますが、upstr
 
 ### 開発ボード
 
-開発ボードの説明や入手方法などは [gecko-embedded リポジトリの Wiki ページ](https://github.com/mozilla-japan/gecko-embedded/wiki/Developer-Boards)をご覧ください。
+開発ボードの説明や入手方法などは [gecko-embedded リポジトリの Wiki ページ](https://github.com/webdino/gecko-embedded/wiki/Developer-Boards)をご覧ください。

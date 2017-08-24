@@ -190,6 +190,11 @@ OpenMAXによるH.264再生のアクセラレーションを有効化したい�
 PACKAGECONFIG_append_pn-firefox = " openmax "
 ```
 
+WebGLを有効化したい場合は、local.confに以下を追加する。
+```
+PACKAGECONFIG_append_pn-firefox = " webgl "
+```
+
 
 以上の設定でrootfsイメージを再ビルドする。
 ```

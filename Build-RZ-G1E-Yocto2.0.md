@@ -191,10 +191,16 @@ PACKAGECONFIG_append_pn-firefox = " openmax "
 ```
 
 WebGLを有効化したい場合は、local.confに以下を追加する。
+（ただし、現状では800x600を超えるcanvasを使用すると正しく描画されない）
 ```
 PACKAGECONFIG_append_pn-firefox = " webgl "
 ```
 
+Canvas（2dcontext）のアクセラレーションを有効化したい場合は、local.confに以下を追加する。
+（ただし、現状では800x600を超えるcanvasを使用すると正しく描画されない）
+```
+PACKAGECONFIG_append_pn-firefox = " canvas-gpu "
+```
 
 以上の設定でrootfsイメージを再ビルドする。
 ```

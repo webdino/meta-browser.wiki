@@ -103,3 +103,8 @@ $ ln -sf /usr/share/zoneinfo/Asia/Tokyo /etc/localtime
 ネットワークに接続しても HDCP で IP を拾ってくれないときは `udhcpc -q` コマンドで自動設定させる。IP がちゃんと取得できるようになったら `ifconfig` で IP を確認して `ssh root@IP.ADDR.OF.TARGET` にてログインする。
 
 固定 IP を設定してしまう場合には `ifconfig eth0 192.168.1.xxx` などとして設定する。
+
+
+### 複数 LAN への同時接続について
+
+iWave のボードには LAN ポートが複数あるので複数のネットワークに (VLAN なしで) 接続できそうだが、同時に 2 ネットワークに接続して使うとどうも上手く動かないことがあるらしい。ダメだった場合は BSP が更新されるまで諦めましょう。

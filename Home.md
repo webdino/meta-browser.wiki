@@ -26,7 +26,8 @@ B2Gをビルドできるようにしたブランチも存在しますが、upstr
 
 ### Renesas RZ/G1E
 
-* [RZ/G1E StarterKit ビルド手順](Build-RZ-G1E)
+* [RZ/G1E StarterKit Yocto 1.6 ビルド手順](Build-RZ-G1E)
+* [RZ/G1E StarterKit Yocto 2.0 ビルド手順](Build-RZ-G1E-Yocto2.0)
 * [RZ/G1E StarterKit デバッグ手順](Debug-RZ-G1E)
 * [RZ/G1E StarterKit 設定Tips](Build-RZ-G1E)
 

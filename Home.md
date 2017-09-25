@@ -10,7 +10,7 @@ WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://git
 
 * [gem-firefox-45.6.0esr](https://github.com/webdino/meta-browser/tree/gem-firefox-45.6.0esr)
 * [gem-firefox-45.9.0esr](https://github.com/webdino/meta-browser/tree/gem-firefox-45.9.0esr)
-* [firefox-52.3esr](https://github.com/webdino/meta-browser/tree/gem-firefox-52.1.esr)
+* [firefox-52.3esr](https://github.com/webdino/meta-browser/tree/gem-firefox-52.3.esr)
     * OSSystems版にはまだFirefox 52のレシピが存在しないため、独自にバージョンアップした版を用意しています。
 
 B2Gをビルドできるようにしたブランチも存在しますが、upstreamで開発が終了しているため、当レシピもメンテナンスを終了しています。

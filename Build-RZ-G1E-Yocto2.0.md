@@ -179,8 +179,16 @@ DISTRO_FEATURES_append = "x11"
 
 に変更する。
 
+差分:
+
+```diff
+-DISTRO_FEATURES_remove = "x11"
++DISTRO_FEATURES_append = "x11"
+```
+
 更に、GPUアクセラレーションを有効化したい場合は、local.confに以下を追加する
-（現時点では強制的にフルスクリーンになる）。
+（注: 現状では強制的にフルスクリーンになる制限がある）。
+
 ```
 PACKAGECONFIG_append_pn-firefox = " egl "
 ```
@@ -190,14 +198,16 @@ OpenMAXによるH.264再生のアクセラレーションを有効化したい�
 PACKAGECONFIG_append_pn-firefox = " openmax "
 ```
 
-WebGLを有効化したい場合は、local.confに以下を追加する。
-（ただし、現状では800x600を超えるcanvasを使用すると正しく描画されない）
+WebGLを有効化したい場合は、local.confに以下を追加する
+（注: 現状では800x600を超えるcanvasを使用すると正しく描画されない問題がある）。
+
 ```
 PACKAGECONFIG_append_pn-firefox = " webgl "
 ```
 
-Canvas（2dcontext）のアクセラレーションを有効化したい場合は、local.confに以下を追加する。
-（ただし、現状では800x600を超えるcanvasを使用すると正しく描画されない）
+Canvas（2dcontext）のアクセラレーションを有効化したい場合は、local.confに以下を追加する
+（注: 現状では800x600を超えるcanvasを使用すると正しく描画されない問題がある）。
+
 ```
 PACKAGECONFIG_append_pn-firefox = " canvas-gpu "
 ```

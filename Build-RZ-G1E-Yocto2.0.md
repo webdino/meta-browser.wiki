@@ -155,8 +155,8 @@ $ git clone -b firefox-52.3esr https://github.com/webdino/meta-browser.git
 
 ビルドディレクトリ（${WORK}/build-wayland）のconf/bblayers.confに以下を追加する。
 ```
-BBLAYERS += " ${TOPDIR}/../meta-browser "
 BBLAYERS += " ${TOPDIR}/../meta-gecko-embedded/meta-poky-jethro "
+BBLAYERS += " ${TOPDIR}/../meta-browser "
 ```
 
 ビルドディレクトリのconf/local.confに以下を追加する。

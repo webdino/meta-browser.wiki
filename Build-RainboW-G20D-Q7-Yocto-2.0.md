@@ -128,6 +128,28 @@ sudo tar xfj "${WORK}/build/tmp/deploy/images/iwg20m/core-image-weston-iwg20m.ta
 sudo umount /mnt/rootfs
 ```
 
+### westonの追加設定
+
+2017-09-26現在、同BSPはタッチパネルに対応しておらず、映像はHDMIからしか出力できない。
+
+* 本体にカメラ接続キット（ドーターボード）を接続し、ドーターボード上のHDMIポートにモニターを接続する
+* モニターがデフォルトの出力解像度に対応していない場合があるため、rootfs上のetc/xdg/weston/weston.iniに以下の設定を追加する
+
+```
+[output]
+name=HDMI-A-1
+mode=1280x720
+
+[output]
+name=LVDS-1
+mode=off
+
+# 以下は必要に応じて
+[keyboard]
+keymap_rules=evdev
+keymap_layout=jp
+```
+
 ### シリアルコンソールのセットアップ
 
 ブート設定を確認・変更するため、シリアルコンソールでアクセスできるようにする。

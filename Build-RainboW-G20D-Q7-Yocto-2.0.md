@@ -73,3 +73,25 @@ PACKAGECONFIG_append_pn-firefox = " canvas-gpu "
 $ cd ${WORK}/build
 $ bitbake core-image-weston
 ```
+
+## デモHTMLコンテンツ
+
+以下の設定を追加してcore-image-westonをビルドすると、HEMS（Home Energy Management System）をイメージしたデモHTMLコンテンツ[gem-tanzanite](https://github.com/gem-tanzanite/gem-tanzanite.github.io)をブートイメージに含めることができる
+（注: 本コンテンツはタッチパネルが無いと操作できないが、2017-09-26現在、同BSPはタッチパネルをサポートしていないようだ）。
+
+conf/bblayers.conf:
+```
+BBLAYERS += " ${TOPDIR}/../meta-gecko-embedded/meta-demo "
+```
+
+cont/local.conf
+```
+IMAGE_INSTALL_append = " gem-tanzanite "
+```
+
+また、以下の設定を含めると、同デモコンテンツがシステム起動時に自動起動する。
+
+cont/local.conf
+```
+IMAGE_INSTALL_append = " gem-tanzanite-init "
+```

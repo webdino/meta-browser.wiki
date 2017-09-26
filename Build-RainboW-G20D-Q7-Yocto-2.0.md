@@ -31,7 +31,50 @@ $ sudo apt-get install autoconf2.13
 
 ## Yoctoレシピのセットアップ
 
-編集中...
+各Yoctoレイヤのリポジトリをcloneする。
+
+```
+$ export WORK=${HOME}/Projects/rz-g1-bsp
+$ mkdir -p $WORK/proprietary
+$ cd $WORK
+
+$ git clone git://git.yoctoproject.org/poky
+$ git clone git://git.openembedded.org/meta-openembedded
+$ git clone git://git.linaro.org/openembedded/meta-linaro.git
+$ git clone https://github.com/renesas-rz/meta-renesas.git
+```
+
+```
+$ cd $WORK/poky
+$ git checkout -b tmp 3b223f75eec1738fbc913858e8e11c8305e3edcb
+
+$ cd $WORK/meta-openembedded
+$ git checkout -b tmp dc5634968b270dde250690609f0015f881db81f2
+
+$ cd $WORK/meta-linaro
+$ git checkout -b tmp 12993e6bc8658ee37d303d8d59007f8dd9ab2b30
+
+$ cd $WORK/meta-renesas
+$ git checkout cip-dev
+```
+
+続いて、プロプライエタリドライバをセットアップする。
+以下からそれぞれ$WORK/proprietaryにダウンロードする。
+
+* https://www.renesas.com/en-us/software/D6000548.html
+* https://www.renesas.com/en-us/software/D6000544.html
+
+上記の中身をソースツリー内にコピーする。
+
+```
+$ cd $WORK/proprietary
+$ unzip RZG_Series_Evaluation_Software_Package_for_Linux-20161011.tar.gz.zip
+$ unzip RZG_Series_Evaluation_Software_Package_of_Linux_Drivers-20161011.tar.gz.zip
+
+$ cd $WORK/meta-renesas/meta-rzg1
+$ ./copy_gfx_software_skrzg1e.sh ../../proprietary
+$ ./copy_mm_software_lcb.sh ../../proprietary
+```
 
 ### BSPのビルド
 

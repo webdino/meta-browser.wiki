@@ -96,6 +96,39 @@ $ bitbake core-image-weston
 
 ## ブート用SDカード
 
+### 情報源
+
+* 本体付属のドキュメント
+* 基本的にYocto-1.6の場合と同様だが、SDデバイスが`mmcblk1`から`mmcblk0`に変更されている事に留意
+
+### ブート用SDカードの作成例
+
+SDカードのデバイスファイルとマウント先を仮にそれぞれ`/dev/sdb`および`/mnt/sd`とする。環境に合わせて読み替えること。
+
+SDカード上にパーティションを作成する。
+
+```
+$ sudo apt-get install gparted
+$ sudo gparted /dev/sdb
+(boot用の第一パーティションをfat32、rootfs用の第二パーティションをext3に割当)
+```
+
+SDカードにファイルをコピーする。
+
+```
+sudo mkdir -p /mnt/boot
+sudo mount /dev/sdb1 /mnt/boot
+sudo cp "${WORK}/build/tmp/deploy/images/iwg20m/uImage" /mnt/boot/uImage
+sudo cp "${WORK}/build/tmp/deploy/images/iwg20m/uImage-r8a7743-iwg20m.dtb" /mnt/boot/uImage-r8a7743-iwg20m.dtb
+sudo umount /mnt/boot
+
+sudo mkdir -p /mnt/rootfs
+sudo mount /dev/sdb2 /mnt/rootfs
+sudo tar xfj "${WORK}/build/tmp/deploy/images/iwg20m/core-image-weston-iwg20m.tar.bz2" -C /mnt/rootfs
+sudo umount /mnt/rootfs
+```
+
+
 編集中...
 
 ## Firefoxのビルド方法

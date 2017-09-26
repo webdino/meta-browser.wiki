@@ -89,6 +89,12 @@ cont/local.conf
 IMAGE_INSTALL_append = " gem-tanzanite "
 ```
 
+実機上で以下のコマンドを入力することで、ウェブブラウザ及び同HTMLコンテンツを起動することができる。
+
+```
+# gem-tanzanite
+```
+
 また、以下の設定を含めると、同デモコンテンツがシステム起動時に自動起動する。
 
 cont/local.conf

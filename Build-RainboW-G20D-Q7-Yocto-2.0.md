@@ -1,6 +1,6 @@
 編集中...
 
-# Firefoxビルド手順（ルネサスRZ/G1E Yocto-2.0）
+# Firefoxビルド手順（iWave RainboW-G20D Q7 Yocto-2.0）
 
 ## BSPのビルド
 

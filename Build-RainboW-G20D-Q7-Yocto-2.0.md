@@ -99,13 +99,13 @@ $ bitbake core-image-weston
 ### 情報源
 
 * 本体付属のドキュメント
-* 基本的にYocto-1.6の場合と同様だが、SDデバイスが`mmcblk1`から`mmcblk0`に変更されている事に留意
+* 基本的にYocto-1.6の場合と同様だが、microSDデバイスが`mmcblk1`から`mmcblk0`に変更されている事に留意
 
-### ブート用SDカードの作成例
+### ブート用microSDカードの作成例
 
-以下、SDカードのデバイスファイルを`/dev/sdb`として説明する。環境に合わせて読み替えること。
+以下、microSDカードのデバイスファイルを`/dev/sdb`として説明する。環境に合わせて読み替えること。
 
-SDカード上にパーティションを作成する。
+microSDカード上にパーティションを作成する。
 
 ```
 $ sudo apt-get install gparted
@@ -113,7 +113,7 @@ $ sudo gparted /dev/sdb
 (boot用の第一パーティションをfat32、rootfs用の第二パーティションをext3に割当)
 ```
 
-SDカードにファイルをコピーする。
+micorSDカードにファイルをコピーする。
 
 ```
 sudo mkdir -p /mnt/boot

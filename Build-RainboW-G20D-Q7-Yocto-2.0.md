@@ -71,7 +71,7 @@ $ unzip RZG_Series_Evaluation_Software_Package_for_Linux-20161011.tar.gz.zip
 $ unzip RZG_Series_Evaluation_Software_Package_of_Linux_Drivers-20161011.tar.gz.zip
 
 $ cd $WORK/meta-renesas/meta-rzg1
-$ ./copy_gfx_software_skrzg1e.sh ../../proprietary
+$ ./copy_gfx_software_rzg1m.sh ../../proprietary
 $ ./copy_mm_software_lcb.sh ../../proprietary
 ```
 

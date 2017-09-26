@@ -1,5 +1,46 @@
 編集中...
 
+# Firefoxビルド手順（ルネサスRZ/G1E Yocto-2.0）
+
+## BSPのビルド
+
+### 情報源
+
+* http://elinux.org/RZ-G/Boards/Yocto_2.0
+* https://github.com/renesas-rz/meta-renesas/tree/cip-dev
+
+BSPのビルドについては基本的に上記の通り行えば良い。ただし、以下の点が異なる。
+
+* ボード名（'skrzg1m'や'skrzg1e'に相当する箇所）は`iwg20m`に読み替える。
+* meta-renesasのブランチは`cip-dev`を使用する。
+
+以下、2017-09-26時点でのビルド例を示す。
+
+### ビルド環境のセットアップ
+
+1. Ubuntu 14.04を適当なビルドマシンにインストールする
+2. 必要なパッケージをインストールする
+```
+
+$ sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib \
+     build-essential chrpath socat
+
+# Firefoxのビルドにautoconf2.13が追加で必要
+$ sudo apt-get install autoconf2.13
+```
+
+## Yoctoレシピのセットアップ
+
+編集中...
+
+### BSPのビルド
+
+編集中...
+
+## ブート用SDカード
+
+編集中...
+
 ## Firefoxのビルド方法
 
 meta-gecko-embeddedおよびmeta-browser（Gecko Embedded版）をcloneする。

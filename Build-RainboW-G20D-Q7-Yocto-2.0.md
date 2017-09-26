@@ -30,7 +30,7 @@ $ sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib \
 $ sudo apt-get install autoconf2.13
 ```
 
-## Yoctoレシピのセットアップ
+### Yoctoレシピのセットアップ
 
 各Yoctoレイヤのリポジトリをcloneする。
 

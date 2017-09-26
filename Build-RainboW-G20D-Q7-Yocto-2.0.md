@@ -102,7 +102,7 @@ IMAGE_INSTALL_append = " gem-tanzanite "
 # gem-tanzanite
 ```
 
-また、以下の設定を含めると、同デモコンテンツがシステム起動時に自動起動する。
+また、以下の設定を含めてブートイメージをビルドすると、同デモコンテンツがシステム起動時に自動起動する。
 
 cont/local.conf:
 ```

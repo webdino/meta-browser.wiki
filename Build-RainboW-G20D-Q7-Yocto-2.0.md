@@ -13,6 +13,7 @@ BSPのビルドについては基本的に上記の通り行えば良い。た�
 
 * ボード名（'skrzg1m'や'skrzg1e'に相当する箇所）は`iwg20m`に読み替える。
 * meta-renesasのブランチは`cip-dev`を使用する。
+* meta-rzg-demosは、本ドキュメントで使用するmeta-browserやmeta-gecko-embeddedと併用することはできない。
 
 以下、2017-09-26時点でのビルド例を示す。
 

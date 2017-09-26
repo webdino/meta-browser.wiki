@@ -128,6 +128,24 @@ sudo tar xfj "${WORK}/build/tmp/deploy/images/iwg20m/core-image-weston-iwg20m.ta
 sudo umount /mnt/rootfs
 ```
 
+### シリアルコンソールのセットアップ
+
+ブート設定を確認・変更するため、シリアルコンソールでアクセスできるようにする。
+以下、GNU/Linuxでscreenを使用して接続する場合の例:
+
+screenをインストール
+```
+$ sudo apt-get install screen
+```
+実機のDEBUG PORTと書かれたMicroUSB端子とPCのUSB端子を接続し、screenを実行
+```
+$ sudo screen /dev/ttyUSB0 115200
+```
+問題が無ければ、実機の電源投入後にコンソールに出力が表示される。
+
+なお、ブート設定やカーネルに手を入れるのでなければ、普段のデバッグはシリアルコンソールよりもsshの方が楽。
+
+### ブートオプションの設定
 
 編集中...
 

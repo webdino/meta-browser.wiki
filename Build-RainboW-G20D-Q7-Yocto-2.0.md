@@ -79,7 +79,20 @@ $ ./copy_mm_software_lcb.sh ../../proprietary
 
 ### BSPのビルド
 
-編集中...
+シェル環境をセットアップし、設定ファイルをコピーする。
+
+```
+$ cd $WORK
+$ source poky/oe-init-build-env
+$ cp ../meta-renesas/meta-rzg1/templates/iwg20m/bblayers.conf ./conf
+$ cp ../meta-renesas/meta-rzg1/templates/iwg20m/local.conf ./conf/local.conf
+```
+
+bitbakeコマンドでcore-image-westonをビルドする。
+
+```
+$ bitbake core-image-weston
+```
 
 ## ブート用SDカード
 

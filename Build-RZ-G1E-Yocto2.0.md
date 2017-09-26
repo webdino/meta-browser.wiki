@@ -78,7 +78,7 @@ $ ./copy_mm_software_lcb.sh ../../proprietary
 
 ```
 $ cd $WORK
-$ source poky/oe-init-build-env build-wayland (ビルドディレクトリをbuild-waylandとする)
+$ source poky/oe-init-build-env
 $ cp ../meta-renesas/meta-rzg1/templates/skrzg1e/bblayers.conf ./conf
 $ cp ../meta-renesas/meta-rzg1/templates/skrzg1e/local.conf ./conf/local.conf
 ```
@@ -111,8 +111,8 @@ SDカードにファイルをコピー
 ```
 sudo mkdir -p /mnt/sd
 sudo mount /dev/sdb1 /mnt/sd
-sudo tar -xjf "${WORK}/build-wayland/tmp/deploy/images/skrzg1e/core-image-weston-skrzg1e.tar.bz2" -C /mnt/sd
-sudo cp "${WORK}/build-wayland/tmp/deploy/images/skrzg1e/uImage+dtb.r8a7745-skrzg1e" /mnt/sd/boot/uImage+dtb
+sudo tar -xjf "${WORK}/build/tmp/deploy/images/skrzg1e/core-image-weston-skrzg1e.tar.bz2" -C /mnt/sd
+sudo cp "${WORK}/build/tmp/deploy/images/skrzg1e/uImage+dtb.r8a7745-skrzg1e" /mnt/sd/boot/uImage+dtb
 sudo umount /mnt/sd
 ```
 
@@ -153,7 +153,7 @@ $ git clone https://github.com/webdino/meta-gecko-embedded.git
 $ git clone -b firefox-52.3esr https://github.com/webdino/meta-browser.git
 ```
 
-ビルドディレクトリ（${WORK}/build-wayland）のconf/bblayers.confに以下を追加する。
+ビルドディレクトリ（${WORK}/build）のconf/bblayers.confに以下を追加する。
 ```
 BBLAYERS += " ${TOPDIR}/../meta-gecko-embedded/meta-poky-jethro "
 BBLAYERS += " ${TOPDIR}/../meta-browser "
@@ -214,6 +214,6 @@ PACKAGECONFIG_append_pn-firefox = " canvas-gpu "
 
 以上の設定でrootfsイメージを再ビルドする。
 ```
-$ cd ${WORK}/build-wayland
+$ cd ${WORK}/build
 $ bitbake core-image-weston
 ```

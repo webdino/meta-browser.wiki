@@ -149,7 +149,7 @@ $ sudo screen /dev/ttyUSB0 115200
 
 SDカードを実機に挿入して電源投入。シリアルコンソールでスペースキーを押しっぱなしにしておく。
 U-Bootのコンソールに入るので、以下を実行する
-（注: ボードのリビジョンによってはベースの設定が異なるかもしれないので、設定内容は`saveenv`するまえによく検証すること）。
+（注: ボードのリビジョンによってはベースの設定が異なるかもしれないので、設定内容は`saveenv`する前によく検証すること）。
 
 ```
 > setenv bootargs_msd_bsp2 'setenv bootargs ${bootargs_base} root=/dev/mmcblk0p2 rootwait rootfstype=ext3 rw'

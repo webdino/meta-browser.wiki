@@ -148,13 +148,17 @@ $ sudo screen /dev/ttyUSB0 115200
 ### ブートオプションの設定
 
 SDカードを実機に挿入して電源投入。シリアルコンソールでスペースキーを押しっぱなしにしておく。
-ubootのコンソールに入るので、以下を実行:
+U-Bootのコンソールに入るので、以下を実行する
+（注: ボードのリビジョンによってはベースの設定が異なるかもしれないので、設定内容は`saveenv`するまえによく検証すること）。
+
 ```
 > setenv bootargs_msd_bsp2 'setenv bootargs ${bootargs_base} root=/dev/mmcblk0p2 rootwait rootfstype=ext3 rw'
 > setenv bootcmd_msd_bsp2 'run bootargs_msd_bsp2;run fdt_check;mmc dev 1;fatload mmc 1 ${loadaddr} ${kernel};fatload mmc 1 ${fdt_addr} uImage-r8a7743-iwg20m.dtb;bootm ${loadaddr} - ${fdt_addr}'
 > setenv bootcmd 'run bootcmd_msd_bsp2'
+> saveenv
 ```
-リセットボタンで再起動。問題が無ければOSが起動する。
+
+ボードを再起動する。問題が無ければOSが起動する。
 
 ## Firefoxのビルド方法
 

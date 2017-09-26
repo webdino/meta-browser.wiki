@@ -74,6 +74,13 @@ $ cd ${WORK}/build
 $ bitbake core-image-weston
 ```
 
+ビルドされたウェブブザウザは、実機上で以下のコマンドを入力することで起動することができる。
+
+```
+# firefox
+```
+
+
 ## デモHTMLコンテンツ
 
 以下の設定を追加してcore-image-westonをビルドすると、HEMS（Home Energy Management System）をイメージしたデモHTMLコンテンツ[gem-tanzanite](https://github.com/gem-tanzanite/gem-tanzanite.github.io)をブートイメージに含めることができる

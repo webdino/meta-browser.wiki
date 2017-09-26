@@ -42,7 +42,7 @@ DISTRO_FEATURES_append = "x11"
 +DISTRO_FEATURES_append = "x11"
 ```
 
-更に、GPUアクセラレーションを有効化したい場合は、local.confに以下を追加する
+GPUアクセラレーションを有効化したい場合は、local.confに以下を追加する
 （注: 現状では強制的にフルスクリーンになる制限がある）。
 
 ```

@@ -1,5 +1,3 @@
-編集中...
-
 # Firefoxビルド手順（iWave RainboW-G20D Q7 Yocto-2.0）
 
 ## BSPのビルド

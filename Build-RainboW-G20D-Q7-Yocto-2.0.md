@@ -257,7 +257,7 @@ $ bitbake core-image-weston
 ビルドされたウェブブザウザは、実機上で以下のコマンドを入力することで起動することができる。
 
 ```
-# firefox
+# WAYLAND_DISPLAY=wayland-0 
 ```
 
 

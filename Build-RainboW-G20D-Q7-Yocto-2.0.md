@@ -271,7 +271,7 @@ conf/bblayers.conf:
 BBLAYERS += " ${TOPDIR}/../meta-gecko-embedded/meta-demo "
 ```
 
-cont/local.conf:
+conf/local.conf:
 ```
 IMAGE_INSTALL_append = " gem-tanzanite "
 ```
@@ -284,7 +284,7 @@ IMAGE_INSTALL_append = " gem-tanzanite "
 
 また、以下の設定を含めてブートイメージをビルドすると、同デモコンテンツがシステム起動時に自動起動する。
 
-cont/local.conf:
+conf/local.conf:
 ```
 IMAGE_INSTALL_append = " gem-tanzanite-init "
 ```

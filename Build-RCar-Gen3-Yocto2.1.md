@@ -1,4 +1,4 @@
-# Firefoxビルド手順（ルネサスRenesas R-Car-M3 Starter Kit Pro Yocto-2.0）
+# Firefoxビルド手順（ルネサスRenesas R-Car-M3 Starter Kit Pro Yocto-2.1）
 
 ## BSPのビルド
 

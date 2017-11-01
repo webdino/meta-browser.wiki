@@ -166,6 +166,8 @@ $ git clone -b firefox-52.3esr https://github.com/webdino/meta-browser.git
 BBLAYERS += " ${TOPDIR}/../meta-browser "
 ```
 
+（注: 現状ではGTK+3のバージョンが3.18が使われるため、meta-gecko-embeddedに関してはコメントアウトしてある）。
+
 ビルドディレクトリのconf/local.confに以下を追加する。
 ```
 IMAGE_INSTALL_append = " firefox "
@@ -191,7 +193,6 @@ PACKAGECONFIG_append_pn-firefox = " webgl "
 ```
 
 Canvas（2dcontext）のアクセラレーションを有効化したい場合は、local.confに以下を追加する
-（注: 現状では800x600を超えるcanvasを使用すると正しく描画されない問題がある）。
 
 ```
 PACKAGECONFIG_append_pn-firefox = " canvas-gpu "

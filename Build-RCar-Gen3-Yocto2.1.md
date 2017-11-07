@@ -157,7 +157,7 @@ meta-gecko-embeddedおよびmeta-browser（Gecko Embedded版）をcloneする。
 ```
 $ cd ${WORK}
 $ git clone https://github.com/webdino/meta-gecko-embedded.git
-$ git clone -b firefox-52.3esr https://github.com/webdino/meta-browser.git
+$ git clone -b firefox-52.4esr https://github.com/webdino/meta-browser.git
 ```
 
 ビルドディレクトリ（${WORK}/build）のconf/bblayers.confに以下を追加する。

@@ -270,7 +270,7 @@ $ bitbake core-image-weston
 IMAGE_INSTALL_append = " pulseaudio-server "
 ```
 
-pulseaudioデーモンは自動で起動しないため、実機でのFirefox実行前に手動でpulseaudioでデーモンを起動する必要がある。
+pulseaudioデーモンは自動で起動しないため、実機でのFirefox実行前に手動でpulseaudioデーモンを起動する必要がある。
 また、ミキサーで音量を適切に設定しておくこと。
 
 ```

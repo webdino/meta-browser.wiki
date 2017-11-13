@@ -260,6 +260,21 @@ $ bitbake core-image-weston
 # WAYLAND_DISPLAY=wayland-0 firefox
 ```
 
+### サウンドの有効化方法
+
+サウンドを有効化したい場合は、pulseaudioデーモンが必要となる。
+
+まず、ビルド時に以下をlocal.confに追加してブートイメージ（core-image-weston）をビルドする。
+
+```
+IMAGE_INSTALL_append = " pulseaudio-server "
+```
+
+pulseaudioデーモンは自動で起動しないため、実機でのFirefox実行前に手動でpulseaudioでモーモンを起動する必要がある。
+
+```
+# pulseaudio --exit-idle-time=-1 --start
+```
 
 ## デモHTMLコンテンツ
 

@@ -271,8 +271,10 @@ IMAGE_INSTALL_append = " pulseaudio-server "
 ```
 
 pulseaudioデーモンは自動で起動しないため、実機でのFirefox実行前に手動でpulseaudioでモーモンを起動する必要がある。
+また、ミキサーで音量を適切に設定しておくこと。
 
 ```
+# amixer sset 'Headphone' 118 -D sysdefault
 # pulseaudio --exit-idle-time=-1 --start
 ```
 

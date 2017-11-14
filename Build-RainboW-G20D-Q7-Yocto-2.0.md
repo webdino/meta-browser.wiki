@@ -262,7 +262,18 @@ $ bitbake core-image-weston
 
 ### サウンドの有効化方法
 
-サウンドを有効化したい場合は、pulseaudioデーモンが必要となる。
+#### ALSAを使う方法
+
+本レシピではALSAサポートがデフォルトで有効化されている。
+実機での使用時に音量を適切に設定すれば、音声を再生することができる。
+
+音量設定例:
+
+```
+# amixer sset 'Headphone' 118 -D sysdefault
+```
+
+#### PulseAudioを使う方法
 
 まず、ビルド時に以下をlocal.confに追加してブートイメージ（core-image-weston）をビルドする。
 

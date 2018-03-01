@@ -22,7 +22,7 @@ BSPのビルドについては基本的に上記の通り行えば良い。た�
 ```
 
 $ sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib \
-     build-essential chrpath socat
+     build-essential chrpath socat libsdl1.2-dev
 
 # Firefoxのビルドにautoconf2.13が追加で必要
 $ sudo apt-get install autoconf2.13

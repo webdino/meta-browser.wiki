@@ -1,4 +1,19 @@
-[Firefoxビルド手順（iWave RainboW-G20D Q7 Yocto-2.0）](https://github.com/webdino/meta-browser/wiki/Build-RainboW-G20D-Q7-Yocto-2.0) のFirefoxのビルド方法を以下のように読み替えてbitbakeする
+[Firefoxビルド手順（iWave RainboW-G20D Q7 Yocto-2.0）](https://github.com/webdino/meta-browser/wiki/Build-RainboW-G20D-Q7-Yocto-2.0) のビルド環境のセットアップとFirefoxのビルド方法を以下のように読み替えてbitbakeする
+
+### ビルド環境のセットアップ
+
+1. Ubuntu 16.04を適当なビルドマシンにインストールする
+2. 必要なパッケージをインストールする
+```
+
+$ sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib \
+     build-essential chrpath socat libsdl1.2-dev
+
+# Firefoxのビルドにautoconf2.13が追加で必要
+$ sudo apt-get install autoconf2.13
+# Styloのビルドにclang, llvmが追加で必要
+$ sudo apt-get install clang llvm clang-3.9 llvm-3.9
+```
 
 ## Firefoxのビルド方法
 

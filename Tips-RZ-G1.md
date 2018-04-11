@@ -1,4 +1,4 @@
-# RZ/G1 の設定Tips
+# RZ/G1 の設定 Tips
 
 ## Firefox の起動
 実機のターミナルではなくシリアルコンソールや SSH でリモート接続しているときはディスプレイの環境変数を指定して起動する:
@@ -122,3 +122,12 @@ date -s "2018.1.2-03:04:05"
 ## 複数 LAN への同時接続について
 
 iWave のボードには LAN ポートが複数あるので複数のネットワークに (VLAN なしで) 接続できそうだが、同時に 2 ネットワークに接続して使うとどうも上手く動かないことがあるらしい。ダメだった場合は BSP が更新されるまで諦めましょう。
+
+
+## Git
+
+SSL CA エラー `error: Problem with the SSL CA cert (path? access rights?)` が出る場合に無視させるには
+
+```
+git config --global http.sslVerify false
+```

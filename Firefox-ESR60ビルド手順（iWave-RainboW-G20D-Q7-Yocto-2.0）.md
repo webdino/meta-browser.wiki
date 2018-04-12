@@ -22,7 +22,6 @@ meta-gecko-embedded、meta-browser（Gecko Embedded版）及びmeta-rust（Gecko
 $ cd ${WORK}
 $ git clone -b jethro-esr60 https://github.com/webdino/meta-gecko-embedded.git
 $ git clone -b firefox-60-wip-with-meta-rust https://github.com/webdino/meta-browser.git
-# XXX: 正式な置き場所が確定したら移す
 $ git clone -b jethro-14.0.1_rust_1.24.1 https://github.com/webdino/meta-rust.git
 ```
 

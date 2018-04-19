@@ -28,6 +28,7 @@ $ git clone -b jethro-14.0.1_rust_1.24.1 https://github.com/webdino/meta-rust.gi
 ビルドディレクトリ（${WORK}/build）のconf/bblayers.confに以下を追加する。
 ```
 BBLAYERS += " ${TOPDIR}/../meta-gecko-embedded/meta-poky-jethro "
+BBLAYERS += " ${TOPDIR}/../meta-gecko-embedded/meta-poky-rust "
 BBLAYERS += " ${TOPDIR}/../meta-browser "
 BBLAYERS += " ${TOPDIR}/../meta-rust "
 ```

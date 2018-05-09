@@ -21,7 +21,7 @@ meta-gecko-embedded、meta-browser（Gecko Embedded版）及びmeta-rust（Gecko
 ```
 $ cd ${WORK}
 $ git clone https://github.com/webdino/meta-gecko-embedded.git
-$ git clone -b firefox-60-wip https://github.com/webdino/meta-browser.git
+$ git clone -b firefox-60esr https://github.com/webdino/meta-browser.git
 $ git clone -b jethro-14.0.1_rust_1.24.1 https://github.com/webdino/meta-rust.git
 ```
 

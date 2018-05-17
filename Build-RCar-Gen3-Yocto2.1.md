@@ -91,6 +91,14 @@ $ cd $WORK/build
 $ cp conf/local-wayland.conf conf/local.conf
 ```
 
+ビルドする前に、build/conf/local.confにある
+
+```
+# Evaluation packages
+# DISTRO_FEATURES_append = " use_eva_pkg"
+```
+のコメントアウトを解除する。
+
 ビルド
 ```
 $ bitbake core-image-weston

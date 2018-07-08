@@ -188,7 +188,7 @@ GPUアクセラレーションを有効化したい場合は、local.confに以�
 PACKAGECONFIG_append_pn-firefox = " egl "
 ```
 
-OpenMAXによるH.264再生のアクセラレーションを有効化したい場合は、local.confに以下を追加する。
+OpenMAXによるH.264再生のアクセラレーションを有効化したい場合は、local.confに以下を追加する（ただし、現時点ではR-Carへの移植が完了していない [#58](https://github.com/webdino/gecko-embedded/issues/58)）。
 ```
 PACKAGECONFIG_append_pn-firefox = " openmax "
 ```

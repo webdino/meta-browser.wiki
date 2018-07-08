@@ -188,13 +188,12 @@ GPUアクセラレーションを有効化したい場合は、local.confに以�
 PACKAGECONFIG_append_pn-firefox = " egl "
 ```
 
-OpenMAXによるH.264再生のアクセラレーションを有効化したい場合は、local.confに以下を追加する（ただし、現時点ではR-Carへの移植が完了していない [#58](https://github.com/webdino/gecko-embedded/issues/58)）。
+OpenMAXによるH.264再生のアクセラレーションを有効化したい場合は、local.confに以下を追加する（ただし、現時点ではR-Car Gen3への移植が完了していない [#58](https://github.com/webdino/gecko-embedded/issues/58)）。
 ```
 PACKAGECONFIG_append_pn-firefox = " openmax "
 ```
 
-WebGLを有効化したい場合は、local.confに以下を追加する
-（注: RZ/Gでは800x600を超えるcanvasを使用すると正しく描画されない問題があったが解消されている）。
+WebGLを有効化したい場合は、local.confに以下を追加する。
 
 ```
 PACKAGECONFIG_append_pn-firefox = " webgl "

@@ -1,4 +1,4 @@
-[Firefoxビルド手順（iWave RainboW-G20D Q7 Yocto-2.0）](https://github.com/webdino/meta-browser/wiki/Build-RainboW-G20D-Q7-Yocto-2.0) のビルド環境のセットアップとFirefoxのビルド方法を以下のように読み替えてbitbakeする
+基本的なビルドの流れば[Firefoxビルド手順（iWave RainboW-G20D Q7 Yocto-2.0）](https://github.com/webdino/meta-browser/wiki/Build-RainboW-G20D-Q7-Yocto-2.0) に沿うが、以下の様に変更する必要がある。
 
 ## BSPのビルド
 
@@ -27,7 +27,7 @@ index 852a316..d3b30bb 100644
 
 ### BSPのビルド
 
-$WORK/build/conf/local.confに以下の設定を追加する。
+ビルドディレクトリ（${WORK}/build）のconf/local.confに以下の設定を追加する。
 
 ```
 GCCVERSION_mine = "linaro-4.9"

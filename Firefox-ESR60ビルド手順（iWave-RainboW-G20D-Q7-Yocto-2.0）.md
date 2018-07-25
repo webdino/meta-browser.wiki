@@ -1,4 +1,4 @@
-基本的なビルドの流れば[Firefoxビルド手順（iWave RainboW-G20D Q7 Yocto-2.0）](https://github.com/webdino/meta-browser/wiki/Build-RainboW-G20D-Q7-Yocto-2.0) に沿うが、以下の様に変更する必要がある。
+基本的なビルドの流れば[Firefox ESR52ビルド手順（iWave RainboW-G20D Q7 Yocto-2.0）](https://github.com/webdino/meta-browser/wiki/Build-RainboW-G20D-Q7-Yocto-2.0) に沿うが、以下の様に変更する必要がある。
 
 ## BSPのビルド
 

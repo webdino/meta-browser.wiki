@@ -5,18 +5,6 @@
 ### ビルド環境のセットアップ
 
 1. **Ubuntu 16.04**を適当なビルドマシンにインストールする
-2. 必要なパッケージをインストールする
-
-```
-$ sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib \
-     build-essential chrpath socat libsdl1.2-dev
-
-# Firefoxのビルドにautoconf2.13が追加で必要
-$ sudo apt-get install autoconf2.13
-
-# Styloのビルドにclang, llvmが追加で必要
-$ sudo apt-get install clang llvm clang-3.9 llvm-3.9
-```
 
 ### Yoctoレシピのセットアップ
 
@@ -56,6 +44,12 @@ PREFERRED_VERSION_libgcc ?= "${GCCVERSION_mine}"
 
 
 ## Firefoxのビルド方法
+
+追加で以下のパッケージをホスト側にインストールする
+
+```
+$ sudo apt-get install clang llvm clang-3.9 llvm-3.9
+```
 
 meta-gecko-embedded、meta-browser（Gecko Embedded版）及びmeta-rust（Gecko Embedded版）をcloneする。
 ```

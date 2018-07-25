@@ -54,7 +54,7 @@ $ cd $WORK/meta-linaro
 $ git checkout -b tmp 12993e6bc8658ee37d303d8d59007f8dd9ab2b30
 
 $ cd $WORK/meta-renesas
-$ git checkout cip-dev
+$ git checkout certified-linux-v2.0.2
 ```
 
 続いて、プロプライエタリドライバをセットアップする。

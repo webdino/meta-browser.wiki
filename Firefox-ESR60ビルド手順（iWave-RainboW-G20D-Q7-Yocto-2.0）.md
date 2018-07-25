@@ -1,8 +1,10 @@
 [Firefoxビルド手順（iWave RainboW-G20D Q7 Yocto-2.0）](https://github.com/webdino/meta-browser/wiki/Build-RainboW-G20D-Q7-Yocto-2.0) のビルド環境のセットアップとFirefoxのビルド方法を以下のように読み替えてbitbakeする
 
+## BSPのビルド
+
 ### ビルド環境のセットアップ
 
-1. Ubuntu 16.04を適当なビルドマシンにインストールする
+1. **Ubuntu 16.04**を適当なビルドマシンにインストールする
 2. 必要なパッケージをインストールする
 
 ```
@@ -11,40 +13,14 @@ $ sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib \
 
 # Firefoxのビルドにautoconf2.13が追加で必要
 $ sudo apt-get install autoconf2.13
+
 # Styloのビルドにclang, llvmが追加で必要
 $ sudo apt-get install clang llvm clang-3.9 llvm-3.9
 ```
 
-3. [GCC バージョンを Firefox 60 のビルドが通るもの (4.9 など) に変更する](https://github.com/webdino/gecko-embedded/issues/60#issuecomment-361542121)
+### Yoctoレシピのセットアップ
 
-* 以下でシステムのgccを4.9に変更
-```
-(for Ubuntu-16.04)
-$ sudo apt-get install g++-4.9
-$ sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-5 10
-$ sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.9 20
-$ sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-5 10
-$ sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-4.9 20
-$ sudo rm /usr/bin/cpp
-$ sudo update-alternatives --install /usr/bin/cpp cpp /usr/bin/cpp-5 10
-$ sudo update-alternatives --install /usr/bin/cpp cpp /usr/bin/cpp-4.9 20
-$ sudo update-alternatives --set cc /usr/bin/gcc
-$ sudo update-alternatives --set c++ /usr/bin/g++
-```
-* meta-renesasを以下のように変更
-```diff
-diff --git a/meta-rzg1/conf/machine/include/rzg-providers.inc b/meta-rzg1/conf/machine/include/rzg-providers.inc
-index b5d6993..83f0e40 100644
---- a/meta-rzg1/conf/machine/include/rzg-providers.inc
-+++ b/meta-rzg1/conf/machine/include/rzg-providers.inc
-@@ -6,4 +6,4 @@
- #PREFERRED_VERSION_gcc-crosssdk-initial = "linaro-5.2"
- #PREFERRED_VERSION_gcc-crosssdk-intermediate = "linaro-5.2"
- #PREFERRED_VERSION_gcc-cross-canadian-${TRANSLATED_TARGET_ARCH} = "linaro-5.2"
--GCCVERSION = "linaro-5.2"
-+GCCVERSION = "linaro-4.9"
-```
-* meta-linaroを以下のように変更
+* meta-linaroを以下のように変更する
 ```diff
 diff --git a/meta-linaro-toolchain/recipes-devtools/gcc/gcc-linaro-4.9.inc b/meta-linaro-toolchain/recipes-devtools/gcc/gcc-linaro-4.9.inc
 index 852a316..d3b30bb 100644
@@ -60,6 +36,24 @@ index 852a316..d3b30bb 100644
             file://0002-uclibc-conf.patch \
             file://0003-gcc-uclibc-locale-ctype_touplow_t.patch \
 ```
+
+### BSPのビルド
+
+$WORK/build/conf/local.confに以下の設定を追加する。
+
+```
+GCCVERSION_mine = "linaro-4.9"
+SDKGCCVERSION ?= "${GCCVERSION_mine}"
+PREFERRED_VERSION_gcc ?= "${GCCVERSION_mine}"
+PREFERRED_VERSION_libgcc-initial="${GCCVERSION_mine}"
+PREFERRED_VERSION_gcc-cross-${TARGET_ARCH} ?= "${GCCVERSION_mine}"
+PREFERRED_VERSION_gcc-cross-initial-${TARGET_ARCH} ?= "${GCCVERSION_mine}"
+PREFERRED_VERSION_gcc-cross-canadian-${TRANSLATED_TARGET_ARCH} ?= "${GCCVERSION_mine}"
+PREFERRED_VERSION_gcc-runtime ?= "${GCCVERSION_mine}"
+PREFERRED_VERSION_gcc-sanitizers ?= "${GCCVERSION_mine}"
+PREFERRED_VERSION_libgcc ?= "${GCCVERSION_mine}"
+```
+
 
 ## Firefoxのビルド方法
 

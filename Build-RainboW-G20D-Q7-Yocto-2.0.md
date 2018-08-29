@@ -262,7 +262,7 @@ $ bitbake core-image-weston
 
 ### 言語パックの導入方法
 
-ビルドディレクトリのconf/local.confに以下を追加する（下記は日本語の場合）。
+ビルドディレクトリのconf/local.confに以下を追加してブートイメージを作成する（下記は日本語の場合）。
 ```
 IMAGE_INSTALL_append = " firefox-l10n-ja "
 ```

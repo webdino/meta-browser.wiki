@@ -66,3 +66,16 @@ BBLAYERS += " ${TOPDIR}/../meta-gecko-embedded/meta-poky-rust "
 BBLAYERS += " ${TOPDIR}/../meta-browser "
 BBLAYERS += " ${TOPDIR}/../meta-rust "
 ```
+
+### 言語パックの導入方法
+
+ビルドディレクトリのconf/local.confに以下を追加してブートイメージを作成する（下記は日本語の場合）。
+```
+IMAGE_INSTALL_append = " firefox-l10n-ja "
+```
+
+また、ブートイメージ内に以下の内容で/usr/lib/firefox/defaults/pref/lang.js（ファイル名は任意で良い）を作成する。
+```
+pref("intl.locale.requested", "ja");
+pref("intl.locale.matchOS", false);
+```

@@ -260,6 +260,20 @@ $ bitbake core-image-weston
 # WAYLAND_DISPLAY=wayland-0 firefox
 ```
 
+### 言語パックの導入方法
+
+ビルドディレクトリのconf/local.confに以下を追加する（下記は日本語の場合）。
+```
+IMAGE_INSTALL_append = " firefox-l10n-ja "
+```
+
+また、ブートイメージ内に以下の内容で/usr/lib/firefox/defaults/pref/lang.js（ファイル名は任意で良い）を作成する。
+```
+pref("general.useragent.locale", "ja");
+pref("intl.locale.matchOS", false);
+```
+
+
 ### サウンドの有効化方法
 
 #### ALSAを使う方法

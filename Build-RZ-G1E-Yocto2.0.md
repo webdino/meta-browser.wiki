@@ -1,4 +1,4 @@
-# Firefoxビルド手順（ルネサスRZ/G1E Yocto-2.0）
+# Firefox 52 ビルド手順（ルネサスRZ/G1E Yocto-2.0）
 
 ## BSPのビルド
 

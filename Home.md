@@ -21,15 +21,15 @@ WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://git
 
 ### Renesas RZ/G1E
 
-* [RZ/G1E StarterKit Yocto 1.6 ビルド手順](Build-RZ-G1E)
 * [RZ/G1E StarterKit Yocto 2.0 ビルド手順](Build-RZ-G1E-Yocto2.0)
+* [RZ/G1E StarterKit Yocto 1.6 ビルド手順](Build-RZ-G1E)
 * [RZ/G1E StarterKit デバッグ手順](Debug-RZ-G1E)
 * [RZ/G1E StarterKit 設定Tips](Build-RZ-G1E)
 
 ### Renesas RZ/G1M
 
-* [iWave RZ/G1M Q7 開発キット (RainboW-G20D Q7) Yocto 1.6 ビルド手順](Build-RainboW-G20D-Q7)
 * [iWave RZ/G1M Q7 開発キット (RainboW-G20D Q7) Yocto 2.0 ビルド手順](Build-RainboW-G20D-Q7-Yocto-2.0)
+* [iWave RZ/G1M Q7 開発キット (RainboW-G20D Q7) Yocto 1.6 ビルド手順](Build-RainboW-G20D-Q7)
 * [Armadillo-EVA 1500 ビルドTips](Build-Armadillo-EVA-1500)
 
 ### DragonBoard 410c

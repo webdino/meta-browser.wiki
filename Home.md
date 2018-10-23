@@ -28,6 +28,10 @@ WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://git
 * [RZ/G1E StarterKit デバッグ手順](Debug-RZ-G1E)
 * [RZ/G1E StarterKit 設定Tips](Build-RZ-G1E)
 
+### Renesas R-Car Gen3
+
+* [Firefox 52 on R-Car M3 StarterKit Yocto 2.1 ビルド手順](Build-RCar-Gen3-Yocto2.1)
+
 ### NXP i.MX6
 
 * [Firefox 45ESR on i.MX6 SABRE ビルド手順](Build-iMX6-SABRE)

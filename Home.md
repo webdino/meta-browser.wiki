@@ -14,10 +14,12 @@ WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://git
 
 ## ビルド・設定手順
 
-### NXP i.MX6
+### Renesas RZ/G1M
 
-* [i.MX6 SABRE ビルド手順](Build-iMX6-SABRE)
-* [Wandboard ビルド手順](Build-Wandboard)
+* [Firefox 60ESR on iWave RZ/G1M Q7 開発キット (RainboW-G20D Q7) Yocto 2.0 ビルド手順](Firefox-ESR60ビルド手順（iWave-RainboW-G20D-Q7-Yocto-2.0）)
+* [Firefox 52ESR on iWave RZ/G1M Q7 開発キット (RainboW-G20D Q7) Yocto 2.0 ビルド手順](Build-RainboW-G20D-Q7-Yocto-2.0)
+* [Firefox 45ESR on iWave RZ/G1M Q7 開発キット (RainboW-G20D Q7) Yocto 1.6 ビルド手順](Build-RainboW-G20D-Q7)
+* [Armadillo-EVA 1500 ビルドTips](Build-Armadillo-EVA-1500)
 
 ### Renesas RZ/G1E
 
@@ -26,12 +28,10 @@ WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://git
 * [RZ/G1E StarterKit デバッグ手順](Debug-RZ-G1E)
 * [RZ/G1E StarterKit 設定Tips](Build-RZ-G1E)
 
-### Renesas RZ/G1M
+### NXP i.MX6
 
-* [Firefox 60ESR on iWave RZ/G1M Q7 開発キット (RainboW-G20D Q7) Yocto 2.0 ビルド手順](Firefox-ESR60ビルド手順（iWave-RainboW-G20D-Q7-Yocto-2.0）)
-* [Firefox 52ESR on iWave RZ/G1M Q7 開発キット (RainboW-G20D Q7) Yocto 2.0 ビルド手順](Build-RainboW-G20D-Q7-Yocto-2.0)
-* [Firefox 45ESR on iWave RZ/G1M Q7 開発キット (RainboW-G20D Q7) Yocto 1.6 ビルド手順](Build-RainboW-G20D-Q7)
-* [Armadillo-EVA 1500 ビルドTips](Build-Armadillo-EVA-1500)
+* [i.MX6 SABRE ビルド手順](Build-iMX6-SABRE)
+* [Wandboard ビルド手順](Build-Wandboard)
 
 ### DragonBoard 410c
 

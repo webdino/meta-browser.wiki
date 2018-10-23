@@ -1,4 +1,4 @@
-# FirefoxおよびB2Gビルド手順（iWave RainboW-G20D Q7）
+# Firefox 45ESRおよびB2Gビルド手順（iWave RainboW-G20D Q7）
 
 ## BSPのビルド
 

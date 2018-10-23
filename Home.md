@@ -6,7 +6,7 @@
 
 WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://github.com/OSSystems/meta-browser)がメジャーですので、成果は随時同レシピにフィードバックしています。
 
-現在は[OSSystems版](OSSystems/meta-browser)をベースにWayland対応やアクセラレーション有効化パッチを追加した版を以下のブランチで管理しています。
+最新の開発版は以下のブランチで管理しています。[OSSystems版](https://github.com/OSSystems/meta-browser)をベースにWayland対応や各種アクセラレーション有効化パッチ、バグ修正パッチ等を追加しています。
 
 * [firefox-60esr](https://github.com/webdino/meta-browser/tree/firefox-60esr)
 * [firefox-52esr](https://github.com/webdino/meta-browser/tree/firefox-52esr)

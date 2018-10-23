@@ -30,8 +30,8 @@ WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://git
 
 ### NXP i.MX6
 
-* [i.MX6 SABRE ビルド手順](Build-iMX6-SABRE)
-* [Wandboard ビルド手順](Build-Wandboard)
+* [Firefox 45ESR on i.MX6 SABRE ビルド手順](Build-iMX6-SABRE)
+* [Firefox 45ESR on Wandboard ビルド手順](Build-Wandboard)
 
 ### DragonBoard 410c
 

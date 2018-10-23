@@ -28,8 +28,9 @@ WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://git
 
 ### Renesas RZ/G1M
 
-* [iWave RZ/G1M Q7 開発キット (RainboW-G20D Q7) Yocto 2.0 ビルド手順](Build-RainboW-G20D-Q7-Yocto-2.0)
-* [iWave RZ/G1M Q7 開発キット (RainboW-G20D Q7) Yocto 1.6 ビルド手順](Build-RainboW-G20D-Q7)
+* [[Firefox-ESR60ビルド手順（iWave-RainboW-G20D-Q7-Yocto-2.0）]]
+* [Firefox 52ESR on iWave RZ/G1M Q7 開発キット (RainboW-G20D Q7) Yocto 2.0 ビルド手順](Build-RainboW-G20D-Q7-Yocto-2.0)
+* [Firefox 45ESR on iWave RZ/G1M Q7 開発キット (RainboW-G20D Q7) Yocto 1.6 ビルド手順](Build-RainboW-G20D-Q7)
 * [Armadillo-EVA 1500 ビルドTips](Build-Armadillo-EVA-1500)
 
 ### DragonBoard 410c

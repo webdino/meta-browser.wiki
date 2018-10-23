@@ -30,7 +30,8 @@ WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://git
 
 ### Renesas R-Car Gen3
 
-* [Firefox 52 on R-Car M3 StarterKit Yocto 2.1 ビルド手順](Build-RCar-Gen3-Yocto2.1)
+* [Firefox 60ESR on R-Car M3 StarterKit Yocto 2.4 ビルド手順](Build-RCar-Gen3-Yocto2.1)
+* [Firefox 52ESR on R-Car M3 StarterKit Yocto 2.1 ビルド手順](Build-RCar-Gen3-Yocto2.1)
 
 ### NXP i.MX6
 

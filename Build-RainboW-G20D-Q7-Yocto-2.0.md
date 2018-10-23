@@ -1,4 +1,4 @@
-# Firefox ESR52ビルド手順（iWave RainboW-G20D Q7 Yocto-2.0）
+# Firefox 52ESRビルド手順（iWave RainboW-G20D Q7 Yocto-2.0）
 
 ## BSPのビルド
 

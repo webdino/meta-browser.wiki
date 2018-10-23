@@ -1,21 +1,16 @@
 # このリポジトリについて
 
-このリポジトリではFirefoxと[B2G](https://wiki.mozilla.org/B2G)のYoctoレシピを提供しています。Gecko (Firefox) を組み込み向けに移植するプロジェクト全体については [Gecko Embedded リポジトリ](https://github.com/webdino/gecko-embedded) を参照してください。
+このリポジトリではGecko（Firefox）のYoctoレシピを提供しています。Gecko (Firefox) を組み込み向けに移植するプロジェクト全体については [Gecko Embedded リポジトリ](https://github.com/webdino/gecko-embedded) を参照してください。
 
 ## ブランチ
 
-WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://github.com/OSSystems/meta-browser)がメジャーですので、将来的にそこに取り込んでもらうことを目論んでいます。
+WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://github.com/OSSystems/meta-browser)がメジャーですので、成果は随時同レシピにフィードバックしています。
 
 現在は[OSSystems版](OSSystems/meta-browser)をベースにWayland対応やアクセラレーション有効化パッチを追加した版を以下のブランチで管理しています。
 
-* [gem-firefox-45.6.0esr](https://github.com/webdino/meta-browser/tree/gem-firefox-45.6.0esr)
+* [firefox-60esr](https://github.com/webdino/meta-browser/tree/firefox-60esr)
+* [firefox-52esr](https://github.com/webdino/meta-browser/tree/firefox-52esr)
 * [gem-firefox-45.9.0esr](https://github.com/webdino/meta-browser/tree/gem-firefox-45.9.0esr)
-* [firefox-52.3esr](https://github.com/webdino/meta-browser/tree/firefox-52.3esr)
-    * [OSSystems版](OSSystems/meta-browser)にはまだFirefox 52のレシピが存在しないため、独自にバージョンアップした版を用意しています。
-
-B2Gをビルドできるようにしたブランチも存在しますが、upstreamで開発が終了しているため、当レシピもメンテナンスを終了しています。
-
-* [b2g](https://github.com/webdino/meta-browser/tree/b2g)
 
 ## ビルド・設定手順
 

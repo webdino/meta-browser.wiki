@@ -1,6 +1,22 @@
 # RZ/G2 利用時の Tips
 [Tips RZ G1](Tips-RZ-G1) ページも参照
 
+## Firefox/Gecko
+
+[コマンドラインオプション](https://developer.mozilla.org/ja/docs/Mozilla/Command_Line_Options)
+
+### ファイルパス
+- firefox
+  - /usr/bin/firefox -> /usr/lib64/firefox/firefox
+- firefox profile
+  - /home/root/.mozilla/firefox/xxxxxxx.default/
+- prefs.js
+  - `/home/root/.mozilla/firefox/xxxxxxx.default/prefs.js`
+- リモートデバッグ有効化
+  - `firefox -start-debugger-server 6000` などとして起動する。ポート番号はオプション
+  - `user_pref("devtools.debugger.force-local", false);` でリモート接続を許可
+  - `user_pref("devtools.debugger.prompt-connection", false);` でリモートからの接続時の確認画面を省略
+
 ## ネットワーク
 
 Ebisu ボードの標準ビルドではネットワークがデフォルトで mask されて無効になっているので有効化する

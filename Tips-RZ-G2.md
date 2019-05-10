@@ -1,3 +1,4 @@
+# RZ/G2 利用時の Tips
 ## ネットワーク
 
 Ebisu ボードの標準ビルドではネットワークがデフォルトで mask されて無効になっているので有効化する
@@ -18,7 +19,11 @@ Name=eth0
 DHCP=ipv4
 ```
 
+有効化して eth0 の inet に IPv4 アドレスが設定されることを確認する。
 ```sh
 systemctl enable systemd-networkd
 systemctl start systemd-networkd
+ip addr
 ```
+
+##

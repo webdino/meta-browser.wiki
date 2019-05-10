@@ -13,7 +13,7 @@
 - prefs.js
   - `/home/root/.mozilla/firefox/xxxxxxx.default/prefs.js`
 - リモートデバッグ有効化
-  - `firefox -start-debugger-server 6000` などとして起動する。ポート番号はオプション
+  - `firefox -start-debugger-server 6000` などとして起動して `Started debugger server on 6000` などのメッセージが表示されればリモートデバッガで接続可能。ポート番号はオプション
   - `user_pref("devtools.debugger.force-local", false);` でリモート接続を許可
   - `user_pref("devtools.debugger.prompt-connection", false);` でリモートからの接続時の確認画面を省略
 

@@ -3,7 +3,8 @@
 
 ## Firefox/Gecko
 
-[コマンドラインオプション](https://developer.mozilla.org/ja/docs/Mozilla/Command_Line_Options)
+- [コマンドラインオプション](https://developer.mozilla.org/ja/docs/Mozilla/Command_Line_Options)
+- [リモートデバッグ](https://developer.mozilla.org/ja/docs/Tools/Remote_Debugging/Debugging_Firefox_Desktop)
 
 ### ファイルパス
 - firefox

@@ -132,3 +132,6 @@ SSL CA エラー `error: Problem with the SSL CA cert (path? access rights?)` �
 ```
 git config --global http.sslVerify false
 ```
+
+## プロプライエタリドライバについて
+評価版のソース (Multimedia Package) でビルドすると [起動後 3 時間でフリーズするビルドとなる](https://github.com/webdino/gecko-embedded/issues/11) 制限があるので注意

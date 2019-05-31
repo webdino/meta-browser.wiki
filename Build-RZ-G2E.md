@@ -1,0 +1,130 @@
+# RZ/G2E (ek874) ボード向けのビルド
+
+TODO: こちらのページはまだ執筆中です。ビルドしながら手順書を書いていきましょう。
+
+## ビルドに必要なファイル一式を入手
+
+VLP (BSP) のビルドに必要なファイルは [Renesas Marketplace の Linux パッケージ](https://mp.renesas.com/ja-jp/rzg/marketplace/linux_package/index.html) で入手する。評価版は即時ダウンロード可能になるが製品版は申請ベースであるので、誰でも入手できるものではない＆入手まで数日かかることに注意。評価版の場合は (RZ/G1 の時と同じなら) 起動後 3 時間で画面がフリーズすることに注意。
+
+- RZ/G Verified Linux Package for 64bit kernel
+- RZ/G Multimedia Package for 64bit kernel 
+
+## ビルド環境のセットアップ
+
+1. Ubuntu 16.04を適当なビルドマシンにインストール
+2. 必要なパッケージをインストール
+
+```sh
+$ sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib build-essential chrpath socat
+
+#  Firefoxのビルドにautoconf2.13が追加で必要
+$ sudo apt-get install autoconf2.13
+
+# Styloのビルドにclang, llvmが追加で必要
+$ sudo apt-get install clang llvm clang-3.9 llvm-3.9
+```
+
+## Yocto レシピのセットアップ
+
+... need to write here ...
+
+## Gecko レシピのセットアップ、ビルド
+
+
+## ブート用 SD カードを作成
+SDカードのデバイスファイルとマウント先を仮にそれぞれ/dev/sdbおよび/mnt/sdとする。環境に合わせて読み替えること。
+
+パーティションの作成
+```sh
+$ sudo apt-get install gparted
+$ sudo gparted /dev/sdb
+(boot領域をfat32、システム領域をext3の2パーティションに割当)
+```
+
+SDカードにファイルをコピー
+```sh
+sudo mkdir -p /mnt/boot
+sudo mkdir -p /mnt/sd
+sudo mount /dev/sdb1 /mnt/boot
+sudo mount /dev/sdb2 /mnt/sd
+## 次の 3 行は ek874 でビルドしたときの記述に要変更:
+sudo cp "${WORK}/build/tmp/deploy/images/ebisu/Image" /mnt/boot
+sudo cp "${WORK}/build/tmp/deploy/images/ebisu/Image-r8a77990-ebisu-4d.dtb" /mnt/boot/Image-r8a77990-ebisu-4d.dtb
+sudo tar -xjf "${WORK}/build/tmp/deploy/images/ebisu/core-image-weston-ebisu.tar.bz2" -C /mnt/sd
+sync
+sudo umount /mnt/boot
+sudo umount /mnt/sd
+```
+
+## シリアルコンソール接続
+
+ブート設定を確認・変更するときのため、シリアルコンソールでアクセスできるようにする。
+以下、GNU/Linuxでscreenを使用して接続する場合の例:
+
+screenをインストール
+```sh
+$ sudo apt-get install screen
+$ sudo screen /dev/ttyUSB0 115200
+# 問題が無ければ、実機の電源投入後にコンソールに出力が表示される。
+```
+
+シリアルコンソール用のケーブルは壊れやすいので注意すること。
+
+
+## Tanzanite デモ
+
+サンプルHTMLコンテンツ「gem-tanzanite」をインストールしたい場合は、以下の手順を行う。
+
+meta-gecko-embeddedのclone
+```sh
+$ git clone https://github.com/webdino/meta-gecko-embedded.git 
+```
+
+レイヤーを追加する。ビルドディレクトリ（${WORK}/build）のconf/bblayers.confに以下を追加する。
+```
+BBLAYERS += " ${TOPDIR}/../meta-gecko-embedded/meta-demo "
+```
+
+gem-tanzaniteの起動イメージへの追加。ビルドディレクトリ（${WORK}/build）のconf/local.confに以下を追加する。
+```
+IMAGE_INSTALL_append = " gem-tanzanite " 
+```
+
+以上の設定でrootfsイメージを再ビルドする。
+
+```
+$ cd ${WORK}/build
+$ bitbake core-image-weston
+```
+
+## WPT テスト
+
+WPT テストを行いたいときは動画・音声コーデックが必要なので ffmpeg を追加し、pulseaudio-server を使って PulseAudio で音声再生が可能なようにする。
+
+```
+IMAGE_INSTALL_append = " ffmpeg "
+IMAGE_INSTALL_append = " pulseaudio-server "
+```
+
+以上の設定でrootfsイメージを再ビルドする。
+
+```
+$ cd ${WORK}/build
+$ bitbake core-image-weston
+```
+
+`/usr/lib/firefox/defaults/pref/openmax.js` に以下の行を追加して、OpenMAXモジュールが優先してvideoタグの動画・音声を処理するのを防ぐ。
+
+```
+pref("media.omx.enabled", false);
+```
+
+PulseAudioはsystemctl経由で強制的に立ち上げることができる。
+
+```
+# systemctl --user start pulseaudio
+```
+
+Firefoxを立ち上げ、about:support を開く。
+Audio Backendで`remote`の表示となっていれば音声バックエンドはPluseAudioを使用している。
+

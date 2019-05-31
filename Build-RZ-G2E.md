@@ -30,6 +30,7 @@ $ sudo apt-get install clang llvm clang-3.9 llvm-3.9
 
 ## Gecko レシピのセットアップ、ビルド
 
+... need to write here ...
 
 ## ブート用 SD カードを作成
 SDカードのデバイスファイルとマウント先を仮にそれぞれ/dev/sdbおよび/mnt/sdとする。環境に合わせて読み替えること。

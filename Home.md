@@ -15,6 +15,9 @@ WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://git
 
 ## ビルド・設定手順
 
+### Renesas RZ/G2E
+* [Firefox 60ESR on RZ/G2E Reference Board (ek874) BSP 1.0.0 ビルド手順](https://github.com/webdino/meta-browser/wiki/Build-RZ-G2E)
+
 ### Renesas RZ/G1M
 
 * [Firefox 60ESR on iWave RZ/G1M Q7 開発キット (RainboW-G20D Q7) Yocto 2.0 ビルド手順](Firefox-ESR60ビルド手順（iWave-RainboW-G20D-Q7-Yocto-2.0）)

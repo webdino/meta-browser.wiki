@@ -34,7 +34,7 @@ $ sudo apt-get install clang llvm clang-3.9 llvm-3.9
 
 Gecko のビルドに関するオプション類についての最新・詳細情報はレシピに記載しているものを参照:
 - Gecko 60 ESR https://github.com/webdino/meta-browser/tree/firefox-60esr/recipes-browser/firefox
-- master https://github.com/webdino/meta-browser/tree/master/recipes-browser/firefox
+- OSSystem の Upstream https://github.com/OSSystems/meta-browser/tree/master/recipes-browser/firefox
 
 ## ブート用 SD カードを作成
 SDカードのデバイスファイルとマウント先を仮にそれぞれ/dev/sdbおよび/mnt/sdとする。環境に合わせて読み替えること。

@@ -4,10 +4,16 @@ TODO: こちらのページはまだ執筆中です。ビルドしながら手�
 
 ## ビルドに必要なファイル一式を入手
 
-VLP (BSP) のビルドに必要なファイルは [Renesas Marketplace の Linux パッケージ](https://mp.renesas.com/ja-jp/rzg/marketplace/linux_package/index.html) で入手する。評価版は即時ダウンロード可能になるが製品版は申請ベースであるので、誰でも入手できるものではない＆入手まで数日かかることに注意。評価版の場合は (RZ/G1 の時と同じなら) 起動後 3 時間で画面がフリーズすることに注意。
+RZ/G2E 向けの VLP (BSP) のビルドに必要なファイルは [Renesas Marketplace の Linux パッケージ](https://mp.renesas.com/ja-jp/rzg/marketplace/linux_package/index.html) で入手する。
 
 - RZ/G Verified Linux Package for 64bit kernel
 - RZ/G Multimedia Package for 64bit kernel 
+
+notice:
+- 評価版は即時ダウンロード可能になるが、製品版は申請ベースとなっており誰でも入手できるものではない＆入手まで数日かかる
+- 評価版の場合は (RZ/G1 の時と同じなら) 起動後 3 時間で画面がフリーズする
+- 画面出力は LVDS 推奨、HDMI は開発用という扱いで HDMI パッチが必要
+- 従来 Github の [meta-renesas](https://github.com/renesas-rcar/meta-renesas) から入試していたがそちらではなくなっている
 
 ## ビルド環境のセットアップ
 

@@ -7,7 +7,8 @@ TODO: こちらのページはまだ執筆中です。ビルドしながら手�
 RZ/G2E 向けの VLP (BSP) のビルドに必要なファイルは [Renesas Marketplace の Linux パッケージ](https://mp.renesas.com/ja-jp/rzg/marketplace/linux_package/index.html) で入手する。
 
 - RZ/G Verified Linux Package for 64bit kernel
-- RZ/G Multimedia Package for 64bit kernel 
+  - 公式ドキュメントとしてのビルド手順は r01tu0277ej0100-rz-g.pdf に書かれている
+- RZ/G Multimedia Package for 64bit kernel
 
 notice:
 - 評価版は即時ダウンロード可能になるが、製品版は申請ベースとなっており誰でも入手できるものではない＆入手まで数日かかる

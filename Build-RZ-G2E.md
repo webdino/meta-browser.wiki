@@ -46,11 +46,23 @@ Gecko のビルドに関するオプション類についての最新・詳細�
 ## ブート用 SD カードを作成
 SDカードのデバイスファイルとマウント先を仮にそれぞれ/dev/sdbおよび/mnt/sdとする。環境に合わせて読み替えること。
 
-パーティションの作成
+パーティションの作成 (Linux)
 ```sh
 $ sudo apt-get install gparted
 $ sudo gparted /dev/sdb
 (boot領域をfat32、システム領域をext3の2パーティションに割当)
+```
+
+パーティーションの作成 (macOS)
+```sh
+# まずディスクのリストを確認してターゲット sdcard の番号を確認 (ここでは disk2 とする)
+diskutil list
+# 2 パーティーションを FAT32 の 100MB と残りに分割
+diskutil partitionDisk disk2 2 FAT32 BOOT 100MB FAT32 ROOTFS 0
+# 出来たパーティーションのうち ext3 or ext4 にしたいものを確認
+diskutil list
+# rootfs パーティーションを ext3 or ext4 でフォーマット
+sudo mkfs.ext3 /dev/disk2s3
 ```
 
 SDカードにファイルをコピー

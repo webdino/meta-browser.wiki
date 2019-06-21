@@ -149,6 +149,21 @@ PulseAudioはsystemctl経由で強制的に立ち上げることができる。
 # systemctl --user start pulseaudio
 ```
 
+使用するオーディオデバイスを変更するには、pactlコマンドでデバイス名を確認した後、設定ファイルに書き込む。
+
+sinkデバイスの名前を調べる:
+
+```
+# pactl list sinks | grep Name
+        Name: alsa_output...
+```
+
+set-default-sinkにデバイスの名前(alsa_output...)を与える:
+
+```
+# echo "set-default-sink alsa_output..." >> /etc/pulse/default.pa
+```
+
 Firefoxを立ち上げ、about:support を開く。
 Audio Backendで`remote`の表示となっていれば音声バックエンドはPluseAudioを使用している。
 

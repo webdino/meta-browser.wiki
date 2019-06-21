@@ -158,10 +158,11 @@ sinkデバイスの名前を調べる:
         Name: alsa_output...
 ```
 
-set-default-sinkにデバイスの名前(alsa_output...)を与える:
+set-default-sinkにデバイスの名前(ここでは alsa_output...)を与え、pulseaudioを再起動する:
 
 ```
 # echo "set-default-sink alsa_output..." >> /etc/pulse/default.pa
+# systemctl --user restart pulseaudio
 ```
 
 Firefoxを立ち上げ、about:support を開く。

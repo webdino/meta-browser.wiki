@@ -5,6 +5,8 @@
 
 - [コマンドラインオプション](https://developer.mozilla.org/ja/docs/Mozilla/Command_Line_Options)
 - [リモートデバッグ](https://developer.mozilla.org/ja/docs/Tools/Remote_Debugging/Debugging_Firefox_Desktop)
+- [Preferences](https://github.com/webdino/gecko-embedded/wiki/Preferences)
+  - Firefox 68 は WebRender がデフォルトオフになっているので有効化する
 
 ### ファイルパス
 - firefox

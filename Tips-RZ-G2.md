@@ -66,3 +66,11 @@ mode=off
 name=HDMI-A-1
 mode=1280x720
 ```
+
+### Firefox の DISPLAY 設定について
+
+201909 時点の RZ/G2 ビルドの Firefox では次のように `GDK_BACKEND` を指定して起動する必要があることに注意
+
+```sh
+GDK_BACKEND=wayland firefox
+```

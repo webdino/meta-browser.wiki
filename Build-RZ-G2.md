@@ -123,6 +123,8 @@ TUNE_FEATURES_remove_toolchain-clang = "cortexa57-cortexa53"
 IMAGE_INSTALL_append = " pulseaudio-server "
 
 BBMASK .= "|openssl_debian"
+
+DISTRO_FEATURES_append = " x11"
 ```
 
 BB_NO_NETWORK は 0 に設定する。
@@ -136,6 +138,17 @@ BB_NO_NETWORK = "0"
 ```
 $ cd $WORK/build
 $ bitbake core-image-weston
+```
+
+### WebGL2 の有効化
+
+Gecko 68 では WebGL2 を有効化するためには X11 が使用可能な状態になっている必要がある。Wayland 環境では XWayland を有効にしておくことで WebGL2 の有効化が可能。
+
+FW 内の /etc/xdg/weston/weston.ini の core セクションに、``xwayland=true`` を追加しておくこと。
+
+```
+[core]
+xwayland=true
 ```
 
 ## Gecko 60 を含めたビルド

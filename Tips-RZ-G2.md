@@ -69,10 +69,18 @@ name=HDMI-A-1
 mode=1280x720
 ```
 
-### Firefox の DISPLAY 設定について
+## 起動時オプション
+### Firefox の DISPLAY 設定
 
-201909 時点の RZ/G2 ビルドの Firefox では次のように `GDK_BACKEND` を指定して起動する必要があることに注意
+201909 時点の RZ/G2 ビルドの Firefox では次のように `GDK_BACKEND` を指定して起動する必要がある
 
 ```sh
 GDK_BACKEND=wayland firefox
+```
+
+### e10s の無効化
+WebGL のパフォーマンスが出るようにするためには今のところ `MOZ_FORCE_DISABLE_E10S` を指定して起動する必要がある
+
+```sh
+GDK_BACKEND=wayland MOZ_FORCE_DISABLE_E10S=1 firefox
 ```

@@ -69,7 +69,7 @@ name=HDMI-A-1
 mode=1280x720
 ```
 
-## 起動時オプション
+## 環境変数の指定
 ### Firefox の DISPLAY 設定
 
 201909 時点の RZ/G2 ビルドの Firefox では次のように `GDK_BACKEND` を指定して起動する必要がある

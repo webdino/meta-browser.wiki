@@ -247,10 +247,10 @@ sudo mkdir -p /mnt/boot
 sudo mkdir -p /mnt/sd
 sudo mount /dev/sdb1 /mnt/boot
 sudo mount /dev/sdb2 /mnt/sd
-## 次の 3 行は ek874 でビルドしたときの記述に要変更:
-sudo cp "${WORK}/build/tmp/deploy/images/ebisu/Image" /mnt/boot
-sudo cp "${WORK}/build/tmp/deploy/images/ebisu/Image-r8a77990-ebisu-4d.dtb" /mnt/boot/Image-r8a77990-ebisu-4d.dtb
-sudo tar -xjf "${WORK}/build/tmp/deploy/images/ebisu/core-image-weston-ebisu.tar.bz2" -C /mnt/sd
+sudo cp "${WORK}/build/tmp/deploy/images/ek874/Image" /mnt/boot
+sudo cp "${WORK}/build/tmp/deploy/images/ek874/Image-r8a774c0-ek874.dtb" /mnt/boot/Image-r8a774c0-ek874.dtb
+# tar.bz2 ではなく xz ファイルの場合は tar -xJf オプションで展開する:
+sudo tar -xjf "${WORK}/build/tmp/deploy/images/ek874/core-image-weston-ek874.tar.bz2" -C /mnt/sd
 sync
 sudo umount /mnt/boot
 sudo umount /mnt/sd

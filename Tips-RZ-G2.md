@@ -47,28 +47,6 @@ systemctl start systemd-networkd
 ip addr
 ```
 
-## Weston 設定
-
-RZ/G2E ではビルド後に `/etc/xdg/weston/weston.ini` を差し替えて画面解像度を指定する (RZ/G2E 公式サポートは 1280x720 であり FullHD 表示などは問題が生じることがあるので注意)
-
-```
-[core]
-repaint-window=34
-require-input=false
-
-[v4l2-renderer]
-device=/dev/media0
-device-module=vsp2
-
-[output]
-name=LVDS-2
-mode=off
-
-[output]
-name=HDMI-A-1
-mode=1280x720
-```
-
 ## 環境変数の指定
 ### Firefox の DISPLAY 設定
 

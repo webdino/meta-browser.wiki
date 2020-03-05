@@ -261,6 +261,28 @@ sudo umount /mnt/sd
 Ubuntu などで自動マウントすると `/mnt/boot` などではなく `/media/username/boot` などにマウントされることに注意。
 macOS で ext3 or ext4 パーティーションの読み書きをサポートしている OSS ツールは存在しない (読み込みだけなら ext4fuse などで良い)。
 
+## Weston の設定
+
+RZ/G2E ではビルド後に `/etc/xdg/weston/weston.ini` を差し替えて画面解像度を指定する (RZ/G2E 公式サポートは 1280x720 であり FullHD 表示などは問題が生じることがあるので注意)
+
+```
+[core]
+repaint-window=34
+require-input=false
+
+[v4l2-renderer]
+device=/dev/media0
+device-module=vsp2
+
+[output]
+name=LVDS-2
+mode=off
+
+[output]
+name=HDMI-A-1
+mode=1280x720
+```
+
 ## シリアルコンソール接続
 
 ブート設定を確認・変更するときのため、シリアルコンソールでアクセスできるようにする。
@@ -274,6 +296,10 @@ $ sudo screen /dev/ttyUSB0 115200
 ```
 
 シリアルコンソール用のケーブルは壊れやすいので注意すること。最近の macOS では OS のセキュリティ制限で /dev/tty* として認識できずシリアルコンソールに繋げないので適当な VM の Ubuntu から接続する。但し Virtualbox の Ubuntu はシリアルコンソール接続時にフリーズすることがあるなど不安定なため注意 (適当な Linux マシン用意した方が早い)。
+
+## Firefox/WebViewer の起動
+
+起動時の環境変数の指定などについては [Tips ページ](Tips-RZ-G2) を参照。
 
 ## Tanzanite デモ
 

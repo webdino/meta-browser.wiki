@@ -242,7 +242,7 @@ diskutil list
 sudo mkfs.ext3 /dev/disk2s3
 ```
 
-SDカードにファイルをコピー
+SDカードにファイルをコピー (Linux)
 ```sh
 sudo mkdir -p /mnt/boot
 sudo mkdir -p /mnt/sd
@@ -258,10 +258,13 @@ sudo umount /mnt/boot
 sudo umount /mnt/sd
 ```
 
+Ubuntu などで自動マウントすると `/mnt/boot` などではなく `/media/username/boot` などにマウントされることに注意。
+macOS で ext3 or ext4 パーティーションの読み書きをサポートしている OSS ツールは存在しない (読み込みだけなら ext4fuse などで良い)。
+
 ## シリアルコンソール接続
 
 ブート設定を確認・変更するときのため、シリアルコンソールでアクセスできるようにする。
-以下、GNU/Linuxでscreenを使用して接続する場合の例:
+以下、GNU/Linux で `screen` を使用して接続する場合の例:
 
 screenをインストール
 ```sh
@@ -270,8 +273,7 @@ $ sudo screen /dev/ttyUSB0 115200
 # 問題が無ければ、実機の電源投入後にコンソールに出力が表示される。
 ```
 
-シリアルコンソール用のケーブルは壊れやすいので注意すること。
-
+シリアルコンソール用のケーブルは壊れやすいので注意すること。最近の macOS では OS のセキュリティ制限で /dev/tty* として認識できずシリアルコンソールに繋げないので適当な VM の Ubuntu から接続する。但し Virtualbox の Ubuntu はシリアルコンソール接続時にフリーズすることがあるなど不安定なため注意 (適当な Linux マシン用意した方が早い)。
 
 ## Tanzanite デモ
 

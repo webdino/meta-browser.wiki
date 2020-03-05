@@ -220,7 +220,7 @@ builder@hihope-rzg2m-101u1-esr68:/build/build$ build
 extract 後にプロプライエタリドライバと HDMI 有効化パッチの適用だけは手動で行う必要があるので注意すること。その他詳細は README を参照のこと。
 
 ## ブート用 SD カードを作成
-SDカードのデバイスファイルとマウント先を仮にそれぞれ/dev/sdbおよび/mnt/sdとする。環境に合わせて読み替えること。
+SDカードのデバイスファイルとマウント先を仮にそれぞれ `/dev/sdb` および `/mnt/sd` とする。環境に合わせて読み替えること。
 
 パーティションの作成 (Linux)
 ```sh
@@ -233,8 +233,9 @@ $ sudo gparted /dev/sdb
 ```sh
 # まずディスクのリストを確認してターゲット sdcard の番号を確認 (ここでは disk2 とする)
 diskutil list
-# 2 パーティーションを FAT32 の 100MB と残りに分割
-diskutil partitionDisk disk2 2 FAT32 BOOT 100MB FAT32 ROOTFS 0
+# 2 パーティーションを FAT32 の 200MB と残りに分割
+# MBR を指定しないと GPT などとなり u-boot で認識できないことがあるので注意！
+diskutil partitionDisk disk2 2 MBR FAT32 BOOT 200MB FAT32 ROOTFS 0
 # 出来たパーティーションのうち ext3 or ext4 にしたいものを確認
 diskutil list
 # rootfs パーティーションを ext3 or ext4 でフォーマット
@@ -247,8 +248,9 @@ sudo mkdir -p /mnt/boot
 sudo mkdir -p /mnt/sd
 sudo mount /dev/sdb1 /mnt/boot
 sudo mount /dev/sdb2 /mnt/sd
+# 対象ボードによってパス、ファイル名は読み替える。dtb は u-boot で指定するファイル名と一致させる
 sudo cp "${WORK}/build/tmp/deploy/images/ek874/Image" /mnt/boot
-sudo cp "${WORK}/build/tmp/deploy/images/ek874/Image-r8a774c0-ek874.dtb" /mnt/boot/Image-r8a774c0-ek874.dtb
+sudo cp "${WORK}/build/tmp/deploy/images/ek874/Image-r8a774c0-ek874.dtb" /mnt/boot
 # tar.bz2 ではなく xz ファイルの場合は tar -xJf オプションで展開する:
 sudo tar -xjf "${WORK}/build/tmp/deploy/images/ek874/core-image-weston-ek874.tar.bz2" -C /mnt/sd
 sync

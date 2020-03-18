@@ -252,14 +252,15 @@ sudo mount /dev/sdb2 /mnt/sd
 sudo cp "${WORK}/build/tmp/deploy/images/ek874/Image" /mnt/boot
 sudo cp "${WORK}/build/tmp/deploy/images/ek874/Image-r8a774c0-ek874.dtb" /mnt/boot
 # tar.bz2 ではなく xz ファイルの場合は tar -xJf オプションで展開する:
-sudo tar -xjf "${WORK}/build/tmp/deploy/images/ek874/core-image-weston-ek874.tar.bz2" -C /mnt/sd
+sudo tar -xjf "${WORK}/build/tmp/deploy/images/ek874/core-image-weston-es10-ek874.tar.bz2" -C /mnt/sd
 sync
 sudo umount /mnt/boot
 sudo umount /mnt/sd
 ```
 
-Ubuntu などで自動マウントすると `/mnt/boot` などではなく `/media/username/boot` などにマウントされることに注意。
-macOS で ext3 or ext4 パーティーションの読み書きをサポートしている OSS ツールは存在しない (読み込みだけなら ext4fuse などで良い)。
+- 利用ボードに合わせて DTB ファイルを選択すること。特に RZ/G2E では CPU リビジョン (U-boot 起動メッセージに表示される) が 1.0 と 1.1 で異なるファイルを指定する。上記 Image-r8a774c0-es10-ek874.dtb は CPU v1.0 用であり、v1.1 には Image-r8a774c0-ek874.dtb を指定する。U-boot で読み込むファイル名との対応にも注意。
+- Ubuntu などで自動マウントすると `/mnt/boot` などではなく `/media/username/boot` などにマウントされることに注意。
+- macOS で ext3 or ext4 パーティーションの読み書きをサポートしている OSS ツールは存在しない (読み込みだけなら ext4fuse などで良い)。
 
 ## Weston の設定
 

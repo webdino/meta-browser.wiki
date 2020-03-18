@@ -269,6 +269,7 @@ RZ/G2E ではビルド後に `/etc/xdg/weston/weston.ini` を差し替えて画�
 [core]
 repaint-window=34
 require-input=false
+xwayland=true
 
 [v4l2-renderer]
 device=/dev/media0
@@ -282,6 +283,8 @@ mode=off
 name=HDMI-A-1
 mode=1280x720
 ```
+
+WebGL2 のサポートが不要な場合は `xwayland=true` の指定は不要。
 
 ## シリアルコンソール接続
 

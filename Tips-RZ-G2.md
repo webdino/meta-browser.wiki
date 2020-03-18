@@ -56,8 +56,8 @@ ip addr
 GDK_BACKEND=wayland firefox
 ```
 
-### e10s の無効化
-WebGL のパフォーマンスが出るようにするためには今のところ `MOZ_FORCE_DISABLE_E10S` を指定して起動する必要がある
+### e10s の無効化 (WebGL FPS 問題回避)
+WebGL のパフォーマンスが出るようにするためには今のところ e10s の無効化が必要であり、`MOZ_FORCE_DISABLE_E10S` を指定して起動するか about:config で `browser.tabs.remote.autostart` を false としておく必要がある
 
 ```sh
 GDK_BACKEND=wayland MOZ_FORCE_DISABLE_E10S=1 firefox

@@ -378,3 +378,6 @@ set-default-sinkにデバイスの名前(ここでは alsa_output...)を与え�
 Firefoxを立ち上げ、about:support を開く。
 Audio Backendで`remote`の表示となっていれば音声バックエンドはPluseAudioを使用している。
 
+## 参考資料
+
+- [Si Linux の RZ/G2E (ek874/cat874) 向け Yocto ビルド手順説明](https://www.si-linux.co.jp/catwiki/index.php?CAT874_yocto_v102)

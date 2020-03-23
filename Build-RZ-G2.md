@@ -4,14 +4,14 @@ RZ/G2E Reference board (ek874) や RZ/G2M Reference board (hihope-rzg2m) 向け 
 
 ## ビルドに必要なファイル一式を入手
 
-RZ/G2E 向けの VLP (BSP) のビルドに必要なファイルは [Renesas Marketplace の Linux パッケージ](https://mp.renesas.com/ja-jp/rzg/marketplace/linux_package/index.html) で入手する。
+RZ/G2E 向けの VLP (BSP) のビルドに必要なファイルは [Renesas のサイト](https://www.renesas.com/jp/ja/products/rzg-linux-platform/rzg-marcketplace/verified-linux-package.html) で入手する。
 
 - RZ/G Verified Linux Package for 64bit kernel
   - 公式ドキュメントとしてのビルド手順は r01tu0277ej0100-rz-g.pdf に書かれている
 - RZ/G Multimedia Package for 64bit kernel
 
 notice:
-- 評価版は即時ダウンロード可能になるが、製品版は申請ベースとなっており誰でも入手できるものではない＆入手まで数日かかる
+- 評価版は即時ダウンロード可能になるが、製品版は [Renesas Customer Hub](https://ja-support.renesas.com/) での申請ベースでの提供となっており入手まで数日かかる
 - 評価版の場合は (RZ/G1 の時と同じなら) 起動後 3 時間で画面がフリーズする
 - 画面出力は LVDS 推奨、HDMI は開発用という扱いで HDMI パッチが必要
 - 従来 Github の [meta-renesas](https://github.com/renesas-rcar/meta-renesas) から入手していたがそちらではなくなっている

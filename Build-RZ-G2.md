@@ -7,7 +7,7 @@ RZ/G2E Reference board (ek874) や RZ/G2M Reference board (hihope-rzg2m) 向け 
 RZ/G2E 向けの VLP (BSP) のビルドに必要なファイルは [Renesas のサイト](https://www.renesas.com/jp/ja/products/rzg-linux-platform/rzg-marcketplace/verified-linux-package.html) で入手する。
 
 - RZ/G Verified Linux Package for 64bit kernel
-  - 公式ドキュメントとしてのビルド手順は r01tu0277ej0100-rz-g.pdf に書かれている
+  - 公式ドキュメントとしてのビルド手順は VLP の各バージョンのリリースノート (例えば [VLP 1.0.2 のリリースノート r01tu0277ej0102-rz-g.pdf](https://www.renesas.com/jp/ja/doc/products/mpumcu/doc/rz/001/r01tu0277ej0102-rz-g.pdf) など) に書かれている
 - RZ/G Multimedia Package for 64bit kernel
 
 notice:

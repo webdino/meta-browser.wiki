@@ -75,8 +75,6 @@ $ bitbake-layers -F add-layer $(pwd)/../meta-browser
 
 ### local.conf の編集
 
-### local.conf の編集
-
 ${WORK}/build/conf/local.conf に以下の内容を追加する（meta-rzg2 の
 docs/sample/conf/MACHINE/linaro-gcc/local_gecko.conf をコピーするのでも
 良い）。

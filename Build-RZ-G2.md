@@ -42,38 +42,6 @@ $ sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 20 \
       --slave /usr/bin/g++ g++ /usr/bin/g++-7
 ```
 
-### mozilla-central の bootstrap で必要なパッケージの追加
-
-```
-$ sudo apt-get update
-$ sudo apt-get install \
-    autoconf2.13 \
-    build-essential \
-    libasound2-dev \
-    libcurl4-openssl-dev \
-    libdbus-1-dev \
-    libdbus-glib-1-dev \
-    libgconf2-dev \
-    libgtk-3-dev \
-    libgtk2.0-dev \
-    libpulse-dev \
-    libx11-xcb-dev \
-    libxt-dev \
-    nasm \
-    nodejs \
-    openjdk-8-jdk-headless \
-    python-dbus \
-    python-dev \
-    python-pip \
-    python-setuptools \
-    software-properties-common \
-    unzip \
-    uuid \
-    wget \
-    xvfb \
-    yasm \
-    zip
-```
 
 ### mozilla-central の bootstrap の実行
 
@@ -81,7 +49,7 @@ $ sudo apt-get install \
 $ cd $WORK
 $ git clone --branch esr68 --depth 1 https://github.com/mozilla/gecko-dev.git
 $ export SHELL
-$ (cd gecko-dev && /bin/echo -e "2\n3\nY\nn\nn" | ./mach bootstrap)
+$ (cd gecko-dev && ./mach bootstrap --application-choice browser --no-interactive)
 ```
 
 実行後は gecko-dev ディレクトリは削除しても良い。
@@ -107,11 +75,16 @@ $ bitbake-layers -F add-layer $(pwd)/../meta-browser
 
 ### local.conf の編集
 
-${WORK}/build/conf/local.conf に以下の内容を追加する。
+### local.conf の編集
+
+${WORK}/build/conf/local.conf に以下の内容を追加する（meta-rzg2 の
+docs/sample/conf/MACHINE/linaro-gcc/local_gecko.conf をコピーするのでも
+良い）。
 
 ```
 IMAGE_INSTALL_append = " firefox "
 IMAGE_INSTALL_append = " ttf-sazanami-gothic ttf-sazanami-mincho "
+IMAGE_INSTALL_append = " pulseaudio-server "
 PACKAGECONFIG_append_pn-firefox = " openmax "
 PACKAGECONFIG_append_pn-firefox = " webgl "
 PACKAGECONFIG_append_pn-firefox = " gpu "
@@ -120,11 +93,13 @@ TARGET_CXXFLAGS_remove_toolchain-clang = " --stdlib=libc++"
 TUNE_CCARGS_remove_toolchain-clang = " --rtlib=compiler-rt --unwindlib=libunwind --stdlib=libc++"
 TUNE_FEATURES_remove_toolchain-clang = "cortexa57-cortexa53"
 
-IMAGE_INSTALL_append = " pulseaudio-server "
-
-BBMASK .= "|openssl_debian"
-
 DISTRO_FEATURES_append = " x11"
+```
+
+リンクホバー時のカーソルなどを正しく表示したい場合、以下も追記しておく。
+
+```
+IMAGE_INSTALL_append = " adwaita-icon-theme-cursors "
 ```
 
 BB_NO_NETWORK は 0 に設定する。

@@ -16,19 +16,11 @@ notice:
 - 画面出力は LVDS 推奨、HDMI は開発用という扱いで HDMI パッチが必要
 - 従来 Github の [meta-renesas](https://github.com/renesas-rcar/meta-renesas) から入手していたがそちらではなくなっている
 
-## RZ/G2 シリーズ用 FW のビルド (Gecko なし)
+# RZ/G2 + Firefox 68 のビルド手順
 
-公式ドキュメントに記載の通りビルドすれば良い。
+[公式 VLP (for HTML5)](https://www.renesas.com/us/ja/products/microcontrollers-microprocessors/rz-cortex-a-mpus/rzg-linux-platform/rzg-marketplace/verified-linux-package) の [VLP 1.0.6 for HTML5 リリースノート](https://www.renesas.com/us/ja/document/rln/rzg-verified-linux-package-64bit-kernel-v106-release-note-html5?r=1163891) で指定の通り Ubuntu 16.04 を用いた場合の手順を記載する。 [VLP 1.0.7-RT](https://www.renesas.com/jp/ja/document/rzg-verified-linux-package-64bit-kernel-v107-rt-release-note-html5) では 18.04 でのビルドが推奨となったが手順は同じ。他のディストリビューションでも依存パッケージを正しく準備できればビルドは可能だと思われるが、確認はしていない。
 
-フルセットの手順ではないが、[meta-rzg2](https://github.com/renesas-rz/meta-rzg2) の README を見れば概ねビルド手順は把握することができる（ただしプロプライエタリなドライバは Marketplace から別途入手する必要がある）。
-
-## Gecko 68 を含めたビルド
-
-以下では公式ドキュメントの通り Ubuntu 16.04 を用いた場合の手順を記載する。他のディストリビューションでも依存パッケージを正しく準備することができればおそらくビルドは可能だと思われるが、確認はしていない。
-
-公式ドキュメントの 3.1 の "(9) Download recipe files" 以降の手順について、以下の手順に読み替えること。
-
-なお、Gecko 68 をインストールしようとしている FW が ek874 (RZ/G2E) 向けであっても、hihope-rzg2m (RZ/G2M) 向けであっても、以降の手順は同一で良い。
+なお、Gecko 68 のインストール対象ボードが RZ/G2 シリーズのいずれであるか (ek874, hihope-rzg2m など) に依らず、同一の手順でビルド可能である (RZ/G1 シリーズでも同じ)。
 
 ### GCC 7 のインストールとデフォルト GCC の切り替え
 
@@ -42,17 +34,27 @@ $ sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 20 \
       --slave /usr/bin/g++ g++ /usr/bin/g++-7
 ```
 
+### bootstrap で Gecko ビルドに必要な環境を用意
 
-### mozilla-central の bootstrap の実行
+mozilla-central (gecko-dev) で ./mach bootstrap することで Gecko のビルドに必要な環境がセットアップされる。 
 
 ```
 $ cd $WORK
 $ git clone --branch esr68 --depth 1 https://github.com/mozilla/gecko-dev.git
 $ export SHELL
-$ (cd gecko-dev && ./mach bootstrap --application-choice browser --no-interactive)
+$ (cd :ecko-dev && ./mach bootstrap --application-choice browser --no-interactive)
 ```
 
 実行後は gecko-dev ディレクトリは削除しても良い。
+
+bootstrap では Mozilla がビルドした「プライベートパッケージ」をインストールする場合もあるが、古い ESR バージョン向けに用意されたものはインターネット上から削除される場合がある。そのような場合は bootstrap で展開されるファイルを固めた [bootstarap.tar.xz](https://drive.google.com/file/d/1yHKhbU_HKaQfRgqOsEIipZ0D3qP5o3y1/view?usp=sharing) をダウンロードし、次の手順で展開すること。
+
+```
+$ cd $WORK
+$ tar -xf bootstrap.tar.xz
+$ ln -sf .rustup .multirust
+$ echo 'export PATH="$HOME/.cargo/bin:$PATH"' >> .profile
+```
 
 ### meta レイヤのダウンロード
 
@@ -115,63 +117,18 @@ $ bitbake core-image-weston
 
 ### WebGL2 の有効化
 
-Gecko 68 では WebGL2 を有効化するためには X11 が使用可能な状態になっている必要がある。Wayland 環境では XWayland を有効にしておくことで WebGL2 の有効化が可能。
+Gecko 68 では WebGL2 を有効化するためには X11 が使用可能な状態になってい
+る必要がある。Wayland 環境では XWayland を有効にしておくことで WebGL2 の
+有効化が可能。
 
-FW 内の /etc/xdg/weston/weston.ini の core セクションに、``xwayland=true`` を追加しておくこと。
+FW 内の /etc/xdg/weston/weston.ini の core セクションに、
+``xwayland=true`` を追加しておくこと。
 
 ```
 [core]
 xwayland=true
 ```
 
-## Gecko 60 を含めたビルド
-
-公式ドキュメントの手順そのままで良い。概ね以下の手順となる。
-
-### 依存パッケージのインストール
-
-```
-$ apt-get update
-$ apt-get install \
-    autoconf2.13 \
-    clang \
-    clang-3.9 \
-    llvm \
-    llvm-3.9
-```
-
-### meta レイヤのダウンロード
-
-```
-$ cd $WORK
-$ git clone -b firefox-60esr https://github.com/webdino/meta-browser.git
-$ git clone https://github.com/meta-rust/meta-rust.git
-$ git -C meta-rust checkout 4110f1d92af4dbcb73ed5ad6f18b25bd097451ae
-```
-
-### local.conf の編集
-
-${WORK}/build/conf/local.conf に以下の内容を追加する。
-
-```
-HOSTTOOLS += "autoconf2.13 llvm-config-3.9"
-IMAGE_INSTALL_append = " firefox "
-IMAGE_INSTALL_append = " ttf-sazanami-gothic ttf-sazanami-mincho "
-PACKAGECONFIG_append_pn-firefox = " egl "
-PACKAGECONFIG_append_pn-firefox = " openmax "
-PACKAGECONFIG_append_pn-firefox = " webgl "
-PACKAGECONFIG_append_pn-firefox = " canvas-gpu "
-PACKAGECONFIG_append_pn-firefox = " stylo "
-IMAGE_INSTALL_append = " pulseaudio-server "
-
-BBMASK .= "|openssl_debian"
-```
-
-BB_NO_NETWORK は 0 に設定する。
-
-```
-BB_NO_NETWORK = "0"
-```
 
 ## Docker を使用したビルド
 

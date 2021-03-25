@@ -6,7 +6,7 @@
 
 WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://github.com/OSSystems/meta-browser)がメジャーですので、成果は随時同レシピにフィードバックしています。
 
-最新の開発版は以下のブランチで管理しています。[OSSystems版](https://github.com/OSSystems/meta-browser)をベースにWayland対応や各種アクセラレーション有効化パッチ、バグ修正パッチ等を追加しています。
+最新の開発版は以下のブランチで管理しています。[OSSystems版](https://github.com/OSSystems/meta-browser)をベースにWayland対応や各種アクセラレーション有効化パッチ、バグ修正パッチ等を追加しています。ブランチ命名規則については [gecko-embedded/issues/92](https://github.com/webdino/gecko-embedded/issues/92) を参照。
 
 * 開発中のバージョンブランチ
   * [firefox-78-wip](https://github.com/webdino/meta-browser/tree/firefox-78-wip)

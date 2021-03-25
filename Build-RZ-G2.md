@@ -16,9 +16,9 @@ notice:
 - 画面出力は LVDS 推奨、HDMI は開発用という扱いで HDMI パッチが必要
 - 従来 Github の [meta-renesas](https://github.com/renesas-rcar/meta-renesas) から入手していたがそちらではなくなっている
 
-# RZ/G2 + Firefox 68 のビルド手順
+# RZ/G2 + Firefox 68/78 のビルド手順
 
-[公式 VLP (for HTML5)](https://www.renesas.com/us/ja/products/microcontrollers-microprocessors/rz-cortex-a-mpus/rzg-linux-platform/rzg-marketplace/verified-linux-package) の [VLP 1.0.6 for HTML5 リリースノート](https://www.renesas.com/us/ja/document/rln/rzg-verified-linux-package-64bit-kernel-v106-release-note-html5?r=1163891) で指定の通り Ubuntu 16.04 を用いた場合の手順を記載する。 [VLP 1.0.7-RT](https://www.renesas.com/jp/ja/document/rzg-verified-linux-package-64bit-kernel-v107-rt-release-note-html5) では 18.04 でのビルドが推奨となったが手順は同じ。他のディストリビューションでも依存パッケージを正しく準備できればビルドは可能だと思われるが、確認はしていない。
+[公式 VLP (for HTML5)](https://www.renesas.com/us/ja/products/microcontrollers-microprocessors/rz-cortex-a-mpus/rzg-linux-platform/rzg-marketplace/verified-linux-package) の [VLP 1.0.6 for HTML5 リリースノート](https://www.renesas.com/us/ja/document/rln/rzg-verified-linux-package-64bit-kernel-v106-release-note-html5?r=1163891) で指定の通り Ubuntu 16.04 を用いた場合の Gecko 68 ビルド手順を記載する (Gecko 78 の手順は後述、基本的に同じ)。 [VLP 1.0.7-RT](https://www.renesas.com/jp/ja/document/rzg-verified-linux-package-64bit-kernel-v107-rt-release-note-html5) では 18.04 でのビルドが推奨となったが手順は同じ。他のディストリビューションでも依存パッケージを正しく準備できればビルドは可能だと思われるが、確認はしていない。
 
 なお、Gecko 68 のインストール対象ボードが RZ/G2 シリーズのいずれであるか (ek874, hihope-rzg2m など) に依らず、同一の手順でビルド可能である (RZ/G1 シリーズでも同じ)。
 
@@ -127,6 +127,20 @@ FW 内の /etc/xdg/weston/weston.ini の core セクションに、
 ```
 [core]
 xwayland=true
+```
+
+## Gecko 78 ビルドを行う場合
+
+上記の Gecko 68 ビルド手順と基本的には同じだが、次の 3 点を変更する。
+
+- meta-rust は be88d857a6ba9134abb795b3a34d3a839196335f のリビジョンを使用
+- gecko-dev から mach bootstrap する際の gecko-dev のブランチとして、esr78 を使用
+- meta-browser は firefox-78-wip を使用
+
+```
+$ git -C meta-rust checkout be88d857a6ba9134abb795b3a34d3a839196335f
+$ git clone --branch esr78 --depth 1 https://github.com/mozilla/gecko-dev.git
+$ git clone -b firefox-78-wip https://github.com/webdino/meta-browser.git
 ```
 
 

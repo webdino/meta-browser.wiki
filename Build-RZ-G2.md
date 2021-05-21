@@ -2,7 +2,7 @@
 
 RZ/G2E Reference board (ek874) や RZ/G2M Reference board (hihope-rzg2m) 向け FW のビルド手順に関する情報です。
 
-## ビルドに必要なファイル一式を入手
+## 事前準備 (ファイルの入手)
 
 RZ/G2E 向けの VLP (BSP) のビルドに必要なファイルは [Renesas のサイト](https://www.renesas.com/jp/ja/products/rzg-linux-platform/rzg-marcketplace/verified-linux-package.html) で入手する。
 
@@ -10,13 +10,14 @@ RZ/G2E 向けの VLP (BSP) のビルドに必要なファイルは [Renesas の�
   - 公式ドキュメントとしてのビルド手順は VLP の各バージョンのリリースノート (例えば [VLP 1.0.2 のリリースノート r01tu0277ej0102-rz-g.pdf](https://www.renesas.com/jp/ja/doc/products/mpumcu/doc/rz/001/r01tu0277ej0102-rz-g.pdf) など) に書かれている
 - RZ/G Multimedia Package for 64bit kernel
 
-notice:
+注意事項:
 - 評価版は即時ダウンロード可能になるが、製品版は [Renesas Customer Hub](https://ja-support.renesas.com/) での申請ベースでの提供となっており入手まで数日かかる
-- 評価版の場合は (RZ/G1 の時と同じなら) 起動後 3 時間で画面がフリーズする
-- 画面出力は LVDS 推奨、HDMI は開発用という扱いで HDMI パッチが必要
-- 従来 Github の [meta-renesas](https://github.com/renesas-rcar/meta-renesas) から入手していたがそちらではなくなっている
+- 評価版の場合は (RZ/G1 の時と同じなら) 起動後 3 時間で画面がフリーズする制限がある
+- 画面出力は LVDS 推奨、HDMI は開発用という扱いであり、HDMI ディスプレイ接続時は HDMI パッチが必要です
+- 従来 Github の [meta-renesas](https://github.com/renesas-rcar/meta-renesas) から入手していたが変更されている
 
-# RZ/G2 + Firefox 68/78 のビルド手順
+-----
+## RZ/G2 + Firefox 68/78 のビルド手順
 
 [公式 VLP (for HTML5)](https://www.renesas.com/us/ja/products/microcontrollers-microprocessors/rz-cortex-a-mpus/rzg-linux-platform/rzg-marketplace/verified-linux-package) の [VLP 1.0.6 for HTML5 リリースノート](https://www.renesas.com/us/ja/document/rln/rzg-verified-linux-package-64bit-kernel-v106-release-note-html5?r=1163891) で指定の通り Ubuntu 16.04 を用いた場合の Gecko 68 ビルド手順を記載する (Gecko 78 の手順は後述、基本的に同じ)。 [VLP 1.0.7-RT](https://www.renesas.com/jp/ja/document/rzg-verified-linux-package-64bit-kernel-v107-rt-release-note-html5) では 18.04 でのビルドが推奨となったが手順は同じ。他のディストリビューションでも依存パッケージを正しく準備できればビルドは可能だと思われるが、確認はしていない。
 
@@ -174,7 +175,11 @@ builder@hihope-rzg2m-101u1-esr68:/build/build$ build
 
 extract 後にプロプライエタリドライバと HDMI 有効化パッチの適用だけは手動で行う必要があるので注意すること。その他詳細は README を参照のこと。
 
-## ブート用 SD カードを作成
+-----
+## ブート用 SD カードの準備
+
+### SD カードのパーティーション作成
+
 SDカードのデバイスファイルとマウント先を仮にそれぞれ `/dev/sdb` および `/mnt/sd` とする。環境に合わせて読み替えること。
 
 パーティションの作成 (Linux)
@@ -197,6 +202,8 @@ diskutil list
 sudo mkfs.ext3 /dev/disk2s3
 ```
 
+### SD カードへの書き込み
+
 SDカードにファイルをコピー (Linux)
 ```sh
 sudo mkdir -p /mnt/boot
@@ -217,9 +224,9 @@ sudo umount /mnt/sd
 - Ubuntu などで自動マウントすると `/mnt/boot` などではなく `/media/username/boot` などにマウントされることに注意。
 - macOS で ext3 or ext4 パーティーションの読み書きをサポートしている OSS ツールは存在しない (読み込みだけなら ext4fuse などで良い)。
 
-## Weston の設定
+### Weston の設定
 
-RZ/G2E ではビルド後に `/etc/xdg/weston/weston.ini` を差し替えて画面解像度を指定する (RZ/G2E 公式サポートは 1280x720 であり FullHD 表示などは問題が生じることがあるので注意)
+RZ/G2E ではビルド後に `/etc/xdg/weston/weston.ini` を差し替えて画面解像度を指定する (RZ/G2E 公式サポートは 1280x720 であり FullHD 表示などは問題が生じることがあるので注意)。
 
 ```
 [core]
@@ -242,7 +249,7 @@ mode=1280x720
 
 WebGL2 のサポートが不要な場合は `xwayland=true` の指定は不要。
 
-## シリアルコンソール接続
+### シリアルコンソール接続
 
 ブート設定を確認・変更するときのため、シリアルコンソールでアクセスできるようにする。
 以下、GNU/Linux で `screen` を使用して接続する場合の例:
@@ -256,11 +263,14 @@ $ sudo screen /dev/ttyUSB0 115200
 
 シリアルコンソール用のケーブルは壊れやすいので注意すること。最近の macOS では OS のセキュリティ制限で /dev/tty* として認識できずシリアルコンソールに繋げないので適当な VM の Ubuntu から接続する。但し Virtualbox の Ubuntu はシリアルコンソール接続時にフリーズすることがあるなど不安定なため注意 (適当な Linux マシン用意した方が早い)。
 
-## Firefox/WebViewer の起動
+-----
+## Firefox/WebViewer の使い方
+
+### Firefox/WebViewer の起動
 
 起動時の環境変数の指定などについては [Tips ページ](Tips-RZ-G2) を参照。
 
-## Tanzanite デモ
+### Tanzanite デモ
 
 サンプルHTMLコンテンツ「gem-tanzanite」をインストールしたい場合は、以下の手順を行う。
 
@@ -286,7 +296,7 @@ $ cd ${WORK}/build
 $ bitbake core-image-weston
 ```
 
-## WPT テスト
+### WPT テスト
 
 WPT テストを行いたいときは動画・音声コーデックが必要なので ffmpeg を追加し、pulseaudio-server を使って PulseAudio で音声再生が可能なようにする。
 

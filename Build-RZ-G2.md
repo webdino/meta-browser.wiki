@@ -268,7 +268,7 @@ $ sudo screen /dev/ttyUSB0 115200
 
 ### Firefox/WebViewer の起動
 
-起動時の環境変数の指定などについては [Tips ページ](Tips-RZ-G2) を参照。
+RZ/G2 固有ではない、起動時の環境変数の指定などについては [Tips ページ](Tips-RZ-G2) を参照。
 
 ### Tanzanite デモ
 

@@ -108,6 +108,17 @@ BB_NO_NETWORK は 0 に設定する。
 BB_NO_NETWORK = "0"
 ```
 
+### WebViewer (Amethyst) をビルドする場合
+
+Firefox ブラウザビルドではなく、組み込み用に最小化した [WebViewer (Amethyst)](https://github.com/webdino/amethyst) ビルドを行う場合、amethyst の README 記載の通りパッチファイルを適用、ブランディングファイルをコピーした上で、local.conf にて `firefox` レシピ用の指定を全て `webviewer` レシピ用に切り替えてください。Firefox と WebViewer 両方のビルドを行いたい場合は両方併記してください。
+
+```
+IMAGE_INSTALL_append = " webviewer "
+PACKAGECONFIG_append_pn-webviewer = " openmax "
+PACKAGECONFIG_append_pn-webviewer = " webgl "
+PACKAGECONFIG_append_pn-webviewer = " gpu "
+```
+
 ### ビルドを開始する
 
 ```

@@ -1,0 +1,76 @@
+## ブート用 SD カードの準備
+
+各ビルド手順に従って `bitbake core-image-weston` でビルドした結果の artifacts から起動用の SD カードの作成手順を説明します。
+
+### SD カードのパーティーション作成
+
+SDカードのデバイスファイルとマウント先を仮にそれぞれ `/dev/sdb` および `/mnt/sd` とする。環境に合わせて読み替えること。
+
+パーティションの作成 (Linux)
+```sh
+$ sudo apt-get install gparted
+$ sudo gparted /dev/sdb
+(boot領域をfat32、システム領域をext3の2パーティションに割当)
+```
+
+パーティーションの作成 (macOS)
+```sh
+# まずディスクのリストを確認してターゲット sdcard の番号を確認 (ここでは disk2 とする)
+diskutil list
+# 2 パーティーションを FAT32 の 200MB と残りに分割
+# MBR を指定しないと GPT などとなり u-boot で認識できないことがあるので注意！
+diskutil partitionDisk disk2 2 MBR FAT32 BOOT 200MB FAT32 ROOTFS 0
+# 出来たパーティーションのうち ext3 or ext4 にしたいものを確認
+diskutil list
+# rootfs パーティーションを ext3 or ext4 でフォーマット
+sudo mkfs.ext3 /dev/disk2s3
+```
+
+### SD カードへの書き込み
+
+SDカードにファイルをコピー (Linux)
+```sh
+sudo mkdir -p /mnt/boot
+sudo mkdir -p /mnt/sd
+sudo mount /dev/sdb1 /mnt/boot
+sudo mount /dev/sdb2 /mnt/sd
+# 対象ボードによってパス、ファイル名は読み替える。dtb は u-boot で指定するファイル名と一致させる
+sudo cp "${WORK}/build/tmp/deploy/images/ek874/Image" /mnt/boot
+sudo cp "${WORK}/build/tmp/deploy/images/ek874/Image-r8a774c0-ek874.dtb" /mnt/boot
+# tar.bz2 ではなく xz ファイルの場合は tar -xJf オプションで展開する:
+sudo tar -xjf "${WORK}/build/tmp/deploy/images/ek874/core-image-weston-es10-ek874.tar.bz2" -C /mnt/sd
+sync
+sudo umount /mnt/boot
+sudo umount /mnt/sd
+```
+
+- 利用ボードに合わせて DTB ファイルを選択すること。特に RZ/G2E では CPU リビジョン (U-boot 起動メッセージに表示される) が 1.0 と 1.1 で異なるファイルを指定する。上記 Image-r8a774c0-es10-ek874.dtb は CPU v1.0 用であり、v1.1 には Image-r8a774c0-ek874.dtb を指定する。U-boot で読み込むファイル名との対応にも注意。
+- Ubuntu などで自動マウントすると `/mnt/boot` などではなく `/media/username/boot` などにマウントされることに注意。
+- macOS で ext3 or ext4 パーティーションの読み書きをサポートしている OSS ツールは存在しない (読み込みだけなら ext4fuse などで良い)。
+
+### Weston の設定
+
+ボードによってはサポートしている画面解像度を指定して起動させるよう `/etc/xdg/weston/weston.ini` を書き換える必要がある。例えば RZ/G2E では次のような設定にすることがある (RZ/G2E 公式サポートは 1280x720 であり FullHD 表示などは問題が生じる)。
+
+
+```
+[core]
+repaint-window=34
+require-input=false
+xwayland=true
+
+[v4l2-renderer]
+device=/dev/media0
+device-module=vsp2
+
+[output]
+name=LVDS-2
+mode=off
+
+[output]
+name=HDMI-A-1
+mode=1280x720
+```
+
+WebGL2 のサポートが不要な場合は `xwayland=true` の指定は不要。
+

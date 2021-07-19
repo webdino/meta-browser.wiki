@@ -176,104 +176,21 @@ builder@hihope-rzg2m-101u1-esr68:/build/build$ build
 extract 後にプロプライエタリドライバと HDMI 有効化パッチの適用だけは手動で行う必要があるので注意すること。その他詳細は README を参照のこと。
 
 -----
-## ブート用 SD カードの準備
+## ビルド後にすること
+
+### SD カードの作成
 
 ビルドが終わったら [ブート用 SD カードの準備手順説明ページ](Creating-SD-Image) に従って SD カードを用意して起動してください。
-
-### シリアルコンソール接続
-
-ブート設定を確認・変更するときのため、シリアルコンソールでアクセスできるようにする。
-以下、GNU/Linux で `screen` を使用して接続する場合の例:
-
-screenをインストール
-```sh
-$ sudo apt-get install screen
-$ sudo screen /dev/ttyUSB0 115200
-# 問題が無ければ、実機の電源投入後にコンソールに出力が表示される。
-```
-
-シリアルコンソール用のケーブルは壊れやすいので注意すること。最近の macOS では OS のセキュリティ制限で /dev/tty* として認識できずシリアルコンソールに繋げないので適当な VM の Ubuntu から接続する。但し Virtualbox の Ubuntu はシリアルコンソール接続時にフリーズすることがあるなど不安定なため注意 (適当な Linux マシン用意した方が早い)。
-
------
-## Firefox/WebViewer の使い方
 
 ### Firefox/WebViewer の起動
 
 RZ/G2 固有ではない、起動時の環境変数の指定などについては [Tips ページ](Tips-RZ-G2) を参照。
 
-### Tanzanite デモ
+### 追加レシピの利用
 
-サンプルHTMLコンテンツ「gem-tanzanite」をインストールしたい場合は、以下の手順を行う。
+デモ用コンテンツ Tanzanite や動作試験用の WPT を行う為に必要なモジュールを追加でビルドする場合については [Gecko 本体以外の追加レシピについてのページ](Additional-Recipes) を参照してください。
 
-meta-gecko-embeddedのclone
-```sh
-$ git clone https://github.com/webdino/meta-gecko-embedded.git 
-```
-
-レイヤーを追加する。ビルドディレクトリ（${WORK}/build）のconf/bblayers.confに以下を追加する。
-```
-BBLAYERS += " ${TOPDIR}/../meta-gecko-embedded/meta-demo "
-```
-
-gem-tanzaniteの起動イメージへの追加。ビルドディレクトリ（${WORK}/build）のconf/local.confに以下を追加する。
-```
-IMAGE_INSTALL_append = " gem-tanzanite " 
-```
-
-以上の設定でrootfsイメージを再ビルドする。
-
-```
-$ cd ${WORK}/build
-$ bitbake core-image-weston
-```
-
-### WPT テスト
-
-WPT テストを行いたいときは動画・音声コーデックが必要なので ffmpeg を追加し、pulseaudio-server を使って PulseAudio で音声再生が可能なようにする。
-
-```
-IMAGE_INSTALL_append = " ffmpeg "
-IMAGE_INSTALL_append = " pulseaudio-server "
-```
-
-以上の設定でrootfsイメージを再ビルドする。
-
-```
-$ cd ${WORK}/build
-$ bitbake core-image-weston
-```
-
-`/usr/lib/firefox/defaults/pref/openmax.js` に以下の行を追加して、OpenMAXモジュールが優先してvideoタグの動画・音声を処理するのを防ぐ。
-
-```
-pref("media.omx.enabled", false);
-```
-
-PulseAudioはsystemctl経由で強制的に立ち上げることができる。
-
-```
-# systemctl --user start pulseaudio
-```
-
-使用するオーディオデバイスを変更するには、pactlコマンドでデバイス名を確認した後、設定ファイルに書き込む。
-
-sinkデバイスの名前を調べる:
-
-```
-# pactl list sinks | grep Name
-        Name: alsa_output...
-```
-
-set-default-sinkにデバイスの名前(ここでは alsa_output...)を与え、pulseaudioを再起動する:
-
-```
-# echo "set-default-sink alsa_output..." >> /etc/pulse/default.pa
-# systemctl --user restart pulseaudio
-```
-
-Firefoxを立ち上げ、about:support を開く。
-Audio Backendで`remote`の表示となっていれば音声バックエンドはPluseAudioを使用している。
-
+-----
 ## 参考資料
 
 - [Si Linux の RZ/G2E (ek874/cat874) 向け Yocto ビルド手順説明](https://www.si-linux.co.jp/catwiki/index.php?CAT874_yocto_v102)

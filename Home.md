@@ -20,7 +20,7 @@ WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://git
 ## ビルド・設定手順
 
 ### Renesas RZ/G2 シリーズ
-* [Firefox 60/68 on RZ/G2 Reference Board ビルド手順](https://github.com/webdino/meta-browser/wiki/Build-RZ-G2)
+* [Firefox 68/78 on RZ/G2 Reference Board ビルド手順](https://github.com/webdino/meta-browser/wiki/Build-RZ-G2)
 
 ### Renesas RZ/G1M
 

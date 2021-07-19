@@ -1,4 +1,4 @@
-- ビルド手順
+- Gecko のビルド手順
   - [RZ/G2](Build-RZ-G2)
   - R-Car Gen3 [Yocto2.1](Build-RCar-Gen3-Yocto2.1), [Yocto2.4](Build-RCar-Gen3-Yocto2.4)
   - RZ/G1E [Yocto 1.6.1](Build-RZ-G1E), [Yocto 2.0](Build-RZ-G1E-Yocto2.0)
@@ -7,6 +7,7 @@
   - [iMX6 SABRE](Build-iMX6-SABRE)
   - [Armadillo EVA 1500](Build-Armadillo-EVA-1500)
 - [SD カード作成](Creating-SD-Image)
+- [追加のレシピについて](Additional-Recipes)
 - [Tips Pages](https://github.com/webdino/gecko-embedded/wiki/Tips-Pages) 
 - 主な関連リポジトリ
   - [gecko-embedded](https://github.com/webdino/gecko-embedded/)

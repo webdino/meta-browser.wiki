@@ -7,7 +7,7 @@
   - [iMX6 SABRE](Build-iMX6-SABRE)
   - [Armadillo EVA 1500](Build-Armadillo-EVA-1500)
 - [SD カード作成](Creating-SD-Image)
-- [追加のレシピについて](Additional-Recipes)
+- [追加のレシピ (WPT等)](Additional-Recipes)
 - [Tips Pages](https://github.com/webdino/gecko-embedded/wiki/Tips-Pages) 
 - 主な関連リポジトリ
   - [gecko-embedded](https://github.com/webdino/gecko-embedded/)

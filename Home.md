@@ -46,12 +46,9 @@ WebブラウザのYoctoレシピとしては[OSSystems/meta-browser](https://git
 * [Firefox 45ESR on i.MX6 SABRE ビルド手順](Build-iMX6-SABRE)
 * [Firefox 45ESR on Wandboard ビルド手順](Build-Wandboard)
 
-### DragonBoard 410c
-
-* [DragonBoard 410c ビルド手順](Build-DragonBoard-410c)
-
 ### Tips
 
+* [Tips Pages (gecko-embedded)](https://github.com/webdino/gecko-embedded/wiki/Tips-Pages)
 * [Bitbake Tips](Tips-bitbake)
 
 ### 開発ボード

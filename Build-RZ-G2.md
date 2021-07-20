@@ -1,8 +1,8 @@
 # RZ/G2 シリーズの FW のビルド
 
-RZ/G2E Reference board (ek874) や RZ/G2M Reference board (hihope-rzg2m) 向け FW のビルド手順に関する情報です。
+Renesas RZ/G2 シリーズのボード向けのビルド手順をまとめています。
 
-## 事前準備 (ファイルの入手)
+## 事前準備と注意事項
 
 RZ/G2E 向けの VLP (BSP) のビルドに必要なファイルは [Renesas のサイト](https://www.renesas.com/jp/ja/products/rzg-linux-platform/rzg-marcketplace/verified-linux-package.html) で入手する。
 
@@ -19,11 +19,13 @@ RZ/G2E 向けの VLP (BSP) のビルドに必要なファイルは [Renesas の�
 -----
 ## RZ/G2 + Firefox 68/78 のビルド手順
 
-[公式 VLP (for HTML5)](https://www.renesas.com/us/ja/products/microcontrollers-microprocessors/rz-cortex-a-mpus/rzg-linux-platform/rzg-marketplace/verified-linux-package) の [VLP 1.0.6 for HTML5 リリースノート](https://www.renesas.com/us/ja/document/rln/rzg-verified-linux-package-64bit-kernel-v106-release-note-html5?r=1163891) で指定の通り Ubuntu 16.04 を用いた場合の Gecko 68 ビルド手順を記載する (Gecko 78 の手順は後述、基本的に同じ)。 [VLP 1.0.7-RT](https://www.renesas.com/jp/ja/document/rzg-verified-linux-package-64bit-kernel-v107-rt-release-note-html5) では 18.04 でのビルドが推奨となったが手順は同じ。他のディストリビューションでも依存パッケージを正しく準備できればビルドは可能だと思われるが、確認はしていない。
+[公式 VLP (for HTML5)](https://www.renesas.com/us/ja/products/microcontrollers-microprocessors/rz-cortex-a-mpus/rzg-linux-platform/rzg-marketplace/verified-linux-package) の [VLP 1.0.6 for HTML5 リリースノート](https://www.renesas.com/us/ja/document/rln/rzg-verified-linux-package-64bit-kernel-v106-release-note-html5?r=1163891) で指定の通り Ubuntu 16.04 を用いた場合の Gecko 68 ビルド手順を記載する (Gecko 78 の手順は後述、基本的に同じ)。 [VLP 1.0.7-RT](https://www.renesas.com/jp/ja/document/rzg-verified-linux-package-64bit-kernel-v107-rt-release-note-html5) 以降では 18.04 でのビルドが推奨となったが同じ手順にてビルド可能。VLP 1.0.8 については現在 Ubuntu 18.04 を用いたビルド環境・手順の準備を進めている。
 
-なお、Gecko 68 のインストール対象ボードが RZ/G2 シリーズのいずれであるか (ek874, hihope-rzg2m など) に依らず、同一の手順でビルド可能である (RZ/G1 シリーズでも同じ)。
+なお、他ディストリビューションでも依存パッケージを正しく準備できればビルド可能と思われるが、確認はしていない。Gecko 68/78 のインストール対象ボードが RZ/G2 シリーズのいずれであるか (ek874, hihope-rzg2m など) に依らず、同一手順でビルド可能である (RZ/G1 シリーズでも同じ)。
 
 ### GCC 7 のインストールとデフォルト GCC の切り替え
+
+ビルド環境が Ubuntu 16.04 の場合以下を実行する （Ubuntu 18.04 利用時には以下の手順は不要）。
 
 ```
 $ sudo add-apt-repository ppa:ubuntu-toolchain-r/test
@@ -35,29 +37,24 @@ $ sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 20 \
       --slave /usr/bin/g++ g++ /usr/bin/g++-7
 ```
 
-### bootstrap で Gecko ビルドに必要な環境を用意
-
-mozilla-central (gecko-dev) で ./mach bootstrap することで Gecko のビルドに必要な環境がセットアップされる。 
-
-```
-$ cd $WORK
-$ git clone --branch esr68 --depth 1 https://github.com/mozilla/gecko-dev.git
-$ export SHELL
-$ (cd :ecko-dev && ./mach bootstrap --application-choice browser --no-interactive)
-```
-
-実行後は gecko-dev ディレクトリは削除しても良い。
-
-bootstrap では Mozilla がビルドした「プライベートパッケージ」をインストールする場合もあるが、古い ESR バージョン向けに用意されたものはインターネット上から削除される場合がある。そのような場合は bootstrap で展開されるファイルを固めた [bootstarap.tar.xz](https://drive.google.com/file/d/1yHKhbU_HKaQfRgqOsEIipZ0D3qP5o3y1/view?usp=sharing) をダウンロードし、次の手順で展開すること。
-
-```
-$ cd $WORK
-$ tar -xf bootstrap.tar.xz
-$ ln -sf .rustup .multirust
-$ echo 'export PATH="$HOME/.cargo/bin:$PATH"' >> .profile
-```
-
 ### meta レイヤのダウンロード
+
+Gecko バージョンに応じたブランチ、リビジョンのレイヤをダウンロードする。これは Docker ビルド環境では以下の違いに相当する:
+
+- https://github.com/anyakichi/docker-gecko-embedded-builder/tree/master/esr68
+- https://github.com/anyakichi/docker-gecko-embedded-builder/tree/master/esr78
+
+#### Gecko 78 の場合
+
+```
+$ cd $WORK
+$ git clone -b firefox-78-wip https://github.com/webdino/meta-browser.git
+$ git clone https://github.com/meta-rust/meta-rust.git
+$ git -C meta-rust checkout be88d857a6ba9134abb795b3a34d3a839196335f
+$ git clone -b rocko-again https://github.com/webdino/meta-clang.git
+```
+
+#### Gecko 68 の場合
 
 ```
 $ cd $WORK
@@ -78,9 +75,7 @@ $ bitbake-layers -F add-layer $(pwd)/../meta-browser
 
 ### local.conf の編集
 
-${WORK}/build/conf/local.conf に以下の内容を追加する（meta-rzg2 の
-docs/sample/conf/MACHINE/linaro-gcc/local_gecko.conf をコピーするのでも
-良い）。
+${WORK}/build/conf/local.conf に以下の内容を追加する（meta-rzg2 のdocs/sample/conf/MACHINE/linaro-gcc/local_gecko.conf をコピーしても良い）。
 
 ```
 IMAGE_INSTALL_append = " firefox "
@@ -108,6 +103,25 @@ BB_NO_NETWORK は 0 に設定する。
 ```
 BB_NO_NETWORK = "0"
 ```
+
+### Jessie CIP を使用する場合の追加手順
+
+下記はデフォルトの Buster CIP を使う場合は不要なのでスキップして良い。
+
+Jessie CIP を使用する場合、もしくは BSP 1.0.6 より古いバージョンでビルド
+を行いたい場合には、別途新しい nodejs をインストールする必要がある。
+
+* https://nodejs.org/ から Linux (x64) 向けのバイナリをダウンロードする
+  （ここでは 14.17.0 をダウンロードしたものとする）。
+
+* 以下の手順で .mozbuild/node 以下に nodejs をインストールする。
+
+  ```
+  $ mkdir ~/.mozbuild
+  $ cd ~/.mozbuild
+  $ tar -xf /path/to/node-v14.17.0-linux-x64.tar.xz
+  $ mv node-v14.17.0-linux-x64 node
+  ```
 
 ### WebViewer (Amethyst) をビルドする場合
 
@@ -141,21 +155,7 @@ FW 内の /etc/xdg/weston/weston.ini の core セクションに、
 xwayland=true
 ```
 
-## Gecko 78 ビルドを行う場合
-
-上記の Gecko 68 ビルド手順と基本的には同じだが、次の 3 点を変更する。
-
-- meta-rust は be88d857a6ba9134abb795b3a34d3a839196335f のリビジョンを使用
-- gecko-dev から mach bootstrap する際の gecko-dev のブランチとして、esr78 を使用
-- meta-browser は firefox-78-wip を使用
-
-```
-$ git -C meta-rust checkout be88d857a6ba9134abb795b3a34d3a839196335f
-$ git clone --branch esr78 --depth 1 https://github.com/mozilla/gecko-dev.git
-$ git clone -b firefox-78-wip https://github.com/webdino/meta-browser.git
-```
-
-
+-----
 ## Docker を使用したビルド
 
 上記の環境・手順をほぼすべて含んだ Docker によるビルド環境が用意されている。

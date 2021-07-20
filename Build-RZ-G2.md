@@ -186,6 +186,8 @@ extract 後にプロプライエタリドライバと HDMI 有効化パッチの
 
 RZ/G2 固有ではない、起動時の環境変数の指定などについては [Tips ページ](Tips-RZ-G2) を参照。
 
+WebViewer の機能と使い方については [amethyst wiki](https://github.com/webdino/amethyst/wiki) を参照。
+
 ### 追加レシピの利用
 
 デモ用コンテンツ Tanzanite や動作試験用の WPT を行う為に必要なモジュールを追加でビルドする場合については [Gecko 本体以外の追加レシピについてのページ](Additional-Recipes) を参照してください。

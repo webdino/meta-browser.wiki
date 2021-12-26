@@ -47,6 +47,18 @@ systemctl start systemd-networkd
 ip addr
 ```
 
+## weston 解像度設定
+
+`/etc/xdg/weston/weston.ini` で以下のように設定すると指定解像度で起動する。
+
+```
+[output]
+name=HDMI-A-1
+mode=1280x720
+```
+
+参考: [R-Car Starter Kitの画面出力解像度を変更する方法](https://ja-support.renesas.com/knowledgeBase/20134170)
+
 ## 環境変数の指定
 ### Firefox の DISPLAY 設定
 

@@ -44,7 +44,10 @@ sudo umount /mnt/boot
 sudo umount /mnt/sd
 ```
 
-- 利用ボードに合わせて DTB ファイルを選択すること。特に RZ/G2E では CPU リビジョン (U-boot 起動メッセージに表示される) が 1.0 と 1.1 で異なるファイルを指定する。上記 Image-r8a774c0-es10-ek874.dtb は CPU v1.0 用であり、v1.1 には Image-r8a774c0-ek874.dtb を指定する。U-boot で読み込むファイル名との対応にも注意。
+- 利用ボードに合わせて DTB ファイルを選択すること。特に RZ/G2E では CPU リビジョン (U-boot 起動メッセージに表示される) が 1.0 と 1.1 で異なるファイルを指定する。U-boot で読み込むファイル名との対応にも注意。
+  - RZ/G2E (cpu rev 1.0): Image-r8a774c0-es10-ek874.dtb
+  - RZ/G2E (cpu rev 1.1): Image-r8a774c0-ek874.dtb
+  - RZ/G2H: Image-r8a774el-hihope-rzg2h-ex.dtb
 - Ubuntu などで自動マウントすると `/mnt/boot` などではなく `/media/username/boot` などにマウントされることに注意。
 - macOS で ext3 or ext4 パーティーションの読み書きをサポートしている OSS ツールは存在しない (読み込みだけなら ext4fuse などで良い)。
 

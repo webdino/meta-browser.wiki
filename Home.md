@@ -1,3 +1,7 @@
+**Gecko Embedded プロジェクトの最新情報は [プロジェクトサイト](https://gecko-embedded.org/) をご覧ください。**   
+(本 Wiki での情報更新については基本的には終了しました)
+
+
 # このリポジトリについて
 
 このリポジトリではGecko（Firefox）のYoctoレシピを提供しています。Gecko (Firefox) を組み込み向けに移植するプロジェクト全体については [Gecko Embedded リポジトリ](https://github.com/webdino/gecko-embedded) を参照してください。
